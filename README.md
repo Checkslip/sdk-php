@@ -81,7 +81,7 @@ Pass the QR text or an image, not both.
 | Outcome     | Meaning                                                                                       | Credit used |
 | ----------- | --------------------------------------------------------------------------------------------- | ----------- |
 | `FOUND`     | The bank returned the transfer. Details are in `$check->slip`.                                | 1           |
-| `NOT_FOUND` | The bank has no transfer with this reference.                                                  | 0           |
+| `NOT_FOUND` | No transfer matching this slip at the time of the lookup.                                      | 0           |
 | `DUPLICATE` | This account already looked this transfer up and found it, within the time we keep transfer references · `$check->duplicateOf` points to the check that found it | 0           |
 | `PENDING`   | Not in use yet. A lookup is answered in one call, so when the bank does not show the transfer the API answers with a 503 `UNAVAILABLE` error and does not look again. The value stays in the type, so existing code still compiles. `$check->retryAfter` is deprecated and is always `null`. | 0 |
 
