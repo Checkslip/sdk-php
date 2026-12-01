@@ -4,6 +4,13 @@ All notable changes to this package are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses
 [semantic versioning](https://semver.org).
 
+## [0.9.1](https://github.com/Checkslip/sdk-php/compare/v0.9.0...v0.9.1) (2026-12-01)
+
+
+### Miscellaneous Chores
+
+* release 0.9.1 for the NOT_FOUND wording ([af33fbd](https://github.com/Checkslip/sdk-php/commit/af33fbde82bddf7bdef1756e141f8cda139a7c74))
+
 ## [0.9.0](https://github.com/Checkslip/sdk-php/compare/v0.8.1...v0.9.0) (2026-11-20)
 
 
