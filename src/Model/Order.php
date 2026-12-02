@@ -41,6 +41,11 @@ final class Order
          * character finds nothing rather than a guess.
          */
         public readonly string $code = '',
+        /**
+         * The campaign discount already taken off this order's $amount, fixed
+         * when the order was made. It is null when the order has no discount.
+         */
+        public readonly ?Discount $discount = null,
     ) {}
 
     /**
@@ -64,6 +69,7 @@ final class Order
             Arr::boolOrNull($d, 'confirming') ?? false,
             Arr::strOrNull($d, 'review_reason'),
             Arr::strOrNull($d, 'code') ?? '',
+            Discount::fromNullable(Arr::objOrNull($d, 'discount')),
         );
     }
 }

@@ -105,6 +105,9 @@ final class SlipsTest extends TestCase
     {
         $pending = [
             'request_id' => '0192d4e0-7c1a-7b3e-9f00-1a2b3c4d5e72',
+            // The code the document's own examples use. A code's last character
+            // is a check, so one made up here would be a code that cannot exist.
+            'code' => 'CHK-7K3M9-QX2HW',
             'outcome' => 'PENDING',
             'checked_at' => '2026-10-29T10:41:02+07:00',
             'slip' => ['trans_ref' => '630210534087', 'sender_bank' => ['code' => 'KKP', 'bot_code' => '069', 'name_th' => null, 'name_en' => null]],
