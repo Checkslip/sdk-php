@@ -51,3 +51,25 @@ and both have caught someone out:
   repaired afterwards. Use `docs:`, which is hidden from the changelog. After
   an edit, run the **Release please** workflow by hand (`workflow_dispatch`
   with an empty input) so the branch is verified and reported again.
+
+## Do not leave a branch behind a release tag
+
+release-please decides what to release by walking back from `main` along
+first parents until it reaches the last release. A branch cut before a
+release and merged after it is not on that path: the merge commit is,
+and a merge commit is not a conventional commit, so the walk ends there
+and the answer is "No user facing commits found — skipping".
+
+That happened to 0.11.0. The branch was cut from the wording fix that
+became 0.10.1, so once 0.10.1 was tagged, merging the branch put four
+commits on `main` that release-please could not see.
+
+Avoid it: cut a branch from current `main`, and if you do stack one, land
+it before the release pull request rather than after.
+
+To recover, push a commit to `main` with `Release-As: X.Y.Z` in its body.
+That forces the release whether or not the walk found anything. The
+changelog it writes will only hold the commits it can see, so check the
+release pull request and add what is missing before merging it — the
+changelog is a file customers read, and it is the only place some of them
+will learn what changed.
