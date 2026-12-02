@@ -15,7 +15,7 @@ use Checkslip\Internal\Enums;
 final class Slip
 {
     public function __construct(
-        /** The bank's transfer reference. */
+        /** The source's transfer reference. */
         public readonly string $transRef,
         public readonly \DateTimeImmutable $transferredAt,
         public readonly Money $amount,
