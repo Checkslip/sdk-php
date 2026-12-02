@@ -25,11 +25,14 @@ final class Receiver
         public readonly ?string $nameEn,
         /**
          * The last 4 digits of the receiver's account as the bank shows them.
-         * null when the bank sends no number, when $kind is not BANK_ACCOUNT
-         * because the destination is not a bank account, or when the data was
-         * erased (see SlipCheck::$namesErased). Different accounts can share
-         * the same last 4 digits, so do not use it on its own to identify an
-         * account.
+         * It can be null when the bank sends no number, when kind is neither
+         * BANK_ACCOUNT nor WALLET because the destination is not an account, or
+         * when the data was erased (see SlipCheck::$namesErased). Different
+         * accounts can share the same last 4 digits, so do not use it on its
+         * own to identify an account.
+         *
+         * When kind is WALLET, it is the last 4 digits of the wallet's phone
+         * number.
          */
         public readonly ?string $account,
         /**
@@ -40,9 +43,17 @@ final class Receiver
          * number. Which digits, and how many, depends on the account holder's
          * bank, because each bank hides different digits, for example
          * xxx-x-x1234-x or 12x-x-xx345-6. The same transfer always gives the
-         * same value. null when the bank shows no digit, when $kind is not
-         * BANK_ACCOUNT, or when the data was erased. Do not use it on its own
-         * to identify an account.
+         * same value. It can be null when the bank shows no digit, when kind is
+         * neither BANK_ACCOUNT nor WALLET, or when the data was erased (see
+         * SlipCheck::$namesErased). Do not use it on its own to identify an
+         * account.
+         *
+         * When kind is WALLET, this is the wallet's phone number with digits
+         * hidden, in the shape xxx-xxx-xxxx, for example 087-xxx-7711; the
+         * digits you see are the ones its source shows, and we never add one.
+         * It is null when the source sends no number, or sends one that is not
+         * a 10-digit phone number, because we never guess the missing digits.
+         * Read it only when it is present.
          */
         public readonly ?string $accountMasked = null,
         /**
