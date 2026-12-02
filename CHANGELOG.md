@@ -4,6 +4,17 @@ All notable changes to this package are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses
 [semantic versioning](https://semver.org).
 
+## [0.10.0](https://github.com/Checkslip/sdk-php/compare/v0.9.1...v0.10.0) (2026-12-02)
+
+
+### ⚠ BREAKING CHANGES
+
+* Party::$bank and SlipSummary::$senderBank are now nullable. A transfer from a wallet has no bank, so the API sends null and these properties are null, so code that reads the bank without a null check fails at runtime. Check $kind first — it can be null — and read $wallet when $kind is WALLET.
+
+### Features
+
+* accept wallet slips from verify 0.82.0 ([a786cd3](https://github.com/Checkslip/sdk-php/commit/a786cd3ecfac97a1c3d9436733707526c156db39))
+
 ## [0.9.1](https://github.com/Checkslip/sdk-php/compare/v0.9.0...v0.9.1) (2026-12-01)
 
 
