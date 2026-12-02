@@ -9,7 +9,7 @@ use Checkslip\Internal\Arr;
 use Checkslip\Internal\Enums;
 
 /**
- * The sender of a transfer, as the bank reports it. Names and the account
+ * The sender of a transfer, as the source reports it. Names and the account
  * number come back masked by the bank (for example "MR. SOMCHAI J", "0439").
  */
 final class Party

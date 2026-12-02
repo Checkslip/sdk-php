@@ -4,7 +4,7 @@
 
 The official PHP client for the [Checkslip API](https://checkslip.com/docs).
 
-Checkslip looks up a Thai bank transfer with the banking system. You send the text of the QR code on a slip, or a photo of the slip, and Checkslip returns what the sending bank holds for that transfer: amount, time, sender and receiver, as far as the bank shows them. Whether to accept the payment is your decision, made against your own order.
+Checkslip looks up Thai transfer slips. You send the text of the QR code on a slip, or a photo of the slip, and Checkslip returns what the source holds for that transfer: amount, time, sender and receiver, as far as it shows them. Whether to accept the payment is your decision, made against your own order.
 
 The package needs PHP 8.2 or later and any [PSR-18](https://www.php-fig.org/psr/psr-18/) HTTP client.
 
@@ -80,10 +80,10 @@ Pass the QR text or an image, not both.
 
 | Outcome     | Meaning                                                                                       | Credit used |
 | ----------- | --------------------------------------------------------------------------------------------- | ----------- |
-| `FOUND`     | The bank returned the transfer. Details are in `$check->slip`.                                | 1           |
+| `FOUND`     | The source returned the transfer. Details are in `$check->slip`.                                | 1           |
 | `NOT_FOUND` | No transfer matching this slip at the time of the lookup.                                      | 0           |
 | `DUPLICATE` | This account already looked this transfer up and found it, within the time we keep transfer references · `$check->duplicateOf` points to the check that found it | 0           |
-| `PENDING`   | Not in use yet. A lookup is answered in one call, so when the bank does not show the transfer the API answers with a 503 `UNAVAILABLE` error and does not look again. The value stays in the type, so existing code still compiles. `$check->retryAfter` is deprecated and is always `null`. | 0 |
+| `PENDING`   | Not in use yet. A lookup is answered in one call, so when the source does not show the transfer the API answers with a 503 `UNAVAILABLE` error and does not look again. The value stays in the type, so existing code still compiles. `$check->retryAfter` is deprecated and is always `null`. | 0 |
 
 These are normal results, so the SDK returns them. Problems with the request itself, such as an unreadable QR code, come back as exceptions.
 
@@ -133,12 +133,12 @@ try {
 
 ### No definite answer (503 `UNAVAILABLE`)
 
-A lookup the banking system does not settle throws `ServiceUnavailableException` with `$errorCode` `UNAVAILABLE`, and uses no credit. `$reason` (or `getReason()`) says why, and `$retryAfter` is the wait the API asked for.
+A lookup the source does not settle throws `ServiceUnavailableException` with `$errorCode` `UNAVAILABLE`, and uses no credit. `$reason` (or `getReason()`) says why, and `$retryAfter` is the wait the API asked for.
 
 | `$reason`       | What it means                                                                                                       | `$retryAfter` |
 | --------------- | ------------------------------------------------------------------------------------------------------------------- | ------------- |
 | `"NOT_SEEN"`    | The banking system does not show this transfer at the time of the lookup. One made moments ago may not be there yet. | 60 s          |
-| `"SOURCE_DOWN"` | No usable answer from the banking system.                                                                           | 30 s          |
+| `"SOURCE_DOWN"` | No usable answer from the source.                                                                           | 30 s          |
 
 ```php
 use Checkslip\Exception\ServiceUnavailableException;

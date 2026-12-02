@@ -9,7 +9,7 @@ use Checkslip\Internal\Arr;
 use Checkslip\Internal\Enums;
 
 /**
- * The transfer as the sending bank holds it. Compare $amount, $receiver and
+ * The transfer as the source holds it. Compare $amount, $receiver and
  * $transferredAt with your own order before you accept the payment.
  */
 final class Slip

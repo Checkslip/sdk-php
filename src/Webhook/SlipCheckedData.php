@@ -27,7 +27,7 @@ final class SlipCheckedData
          */
         public readonly string $requestId,
         /**
-         * The result of the transfer lookup with the bank, with the
+         * The result of the transfer lookup with the source, with the
          * same values and meanings as outcome in GET
          * /api/slips/{request_id}. This message carries the final
          * result of that lookup, and today it is never PENDING, which
