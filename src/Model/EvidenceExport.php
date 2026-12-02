@@ -34,6 +34,8 @@ final class EvidenceExport
         public readonly ?int $recordCount,
         /** File format, "checkslip-audit-export/3". */
         public readonly ?string $format,
+        /** Who asked for the export. */
+        public readonly ?ExportCreator $createdBy = null,
     ) {}
 
     /**
@@ -56,6 +58,7 @@ final class EvidenceExport
             Arr::intOrNull($manifest, 'size_bytes'),
             Arr::intOrNull($manifest, 'record_count'),
             Arr::strOrNull($manifest, 'format'),
+            ExportCreator::fromNullable(Arr::objOrNull($d, 'created_by')),
         );
     }
 

@@ -230,7 +230,7 @@ try {
 
 | Resource | เมธอด |
 | --- | --- |
-| `$client->slips` | `lookup`, `get`, `list`, `listAll`, `counts` และ `exports` (`create`, `get`, `downloadPart`) |
+| `$client->slips` | `lookup`, `get`, `list`, `listAll`, `counts` และ `exports` (ยังไม่เปิด: `create`, `get`, `downloadPart`) |
 | `$client->banks` | `list` |
 | `$client->billing` | `balance->get`, `info` (`get`, `update`), `packages->list`, `ledger` (`list`, `listAll`), `orders` (`list`, `listAll`, `get`, `sync`), `receipts` (`list`, `listAll`, `get`) |
 | `$client->usage` | `get` |

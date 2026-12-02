@@ -7,3 +7,4 @@
 /phpunit.xml.dist export-ignore
 /CONTRIBUTING.md export-ignore
 /RELEASING.md export-ignore
+/examples export-ignore

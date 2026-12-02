@@ -10,8 +10,10 @@ use Checkslip\Enum\EndpointDisabledReason;
 use Checkslip\Enum\FreeReason;
 use Checkslip\Enum\Outcome;
 use Checkslip\Model\ApiRequestRecord;
+use Checkslip\Model\Balance;
 use Checkslip\Model\CreditEntry;
 use Checkslip\Model\Endpoint;
+use Checkslip\Model\Order;
 use Checkslip\Model\SlipCheck;
 use Checkslip\Model\UsageCounts;
 use Checkslip\Resource\AbstractResource;
@@ -181,6 +183,93 @@ final class ContractTest extends TestCase
             'http_status' => 200,
         ]);
         self::assertSame(42, $record->latencyMs);
+    }
+
+    public function testTheLookupCodeIsReadAndADuplicateMayHaveNone(): void
+    {
+        // `code` is required, so a body without it is refused rather than
+        // quietly read as empty: that is the whole point of it being required.
+        $found = SlipCheck::fromArray(self::fixture('lookup-found'));
+        self::assertSame('CHK-7K3M9-QX2HW', $found->code);
+
+        // DuplicateOf.code is the one that may be null, once that first lookup
+        // is past the account's history.
+        $dup = self::fixture('lookup-duplicate');
+        self::assertSame('CHK-9B1DM-5PXC4', SlipCheck::fromArray($dup)->code);
+
+        $duplicateOf = $dup['duplicate_of'];
+        self::assertIsArray($duplicateOf);
+
+        $dup['duplicate_of'] = $duplicateOf + ['code' => null];
+        self::assertNull(SlipCheck::fromArray($dup)->duplicateOf?->code);
+
+        unset($duplicateOf['code']);
+        $dup['duplicate_of'] = $duplicateOf;
+        self::assertNull(
+            SlipCheck::fromArray($dup)->duplicateOf?->code,
+            'an absent code reads the same as a null one',
+        );
+    }
+
+    public function testAnOrderCarriesItsDiscountWithoutTakingItOffTwice(): void
+    {
+        $order = Order::fromArray([
+            'id' => '0192d4e0-7c1a-7b3e-9f00-1a2b3c4d5e6f',
+            'code' => 'ORD-7K3M9-QX2HW',
+            'status' => 'PAID',
+            'package_code' => 'P1000',
+            'package_name_th' => 'แพ็กเกจ 1000',
+            'credits' => 1000,
+            'amount' => ['satang' => 90000, 'currency' => 'THB'],
+            'vat' => ['satang' => 5888, 'currency' => 'THB'],
+            'discount' => [
+                'id' => '0192d4e0-7c1a-7b3e-9f00-1a2b3c4d5e70',
+                'percent' => 10,
+                'amount' => ['satang' => 10000, 'currency' => 'THB'],
+            ],
+            'created_at' => '2026-11-01T00:00:00Z',
+        ]);
+
+        self::assertNotNull($order->discount);
+        self::assertSame(10, $order->discount->percent);
+        self::assertSame(10000, $order->discount->amount->satang);
+        // The discount is already off `amount`. This assertion is here so that
+        // nobody "fixes" the model by subtracting it again: 90000 is what the
+        // order asks for, not 80000.
+        self::assertSame(90000, $order->amount->satang);
+
+        $noDiscount = Order::fromArray([
+            'id' => '0192d4e0-7c1a-7b3e-9f00-1a2b3c4d5e6f',
+            'code' => 'ORD-7K3M9-QX2HW',
+            'status' => 'PAID',
+            'package_code' => 'P1000',
+            'package_name_th' => 'แพ็กเกจ 1000',
+            'credits' => 1000,
+            'amount' => ['satang' => 100000, 'currency' => 'THB'],
+            'created_at' => '2026-11-01T00:00:00Z',
+        ]);
+        self::assertNull($noDiscount->discount);
+    }
+
+    public function testABalanceWithNoEntriesYetHasNoLastEntryId(): void
+    {
+        $body = [
+            'account_id' => '0192d4e0-7c1a-7b3e-9f00-1a2b3c4d5e6f',
+            'credits' => 0,
+            'low' => true,
+            'threshold' => 50,
+            'threshold_basis' => null,
+            'expires_at' => null,
+            'updated_at' => '2026-11-01T00:00:00Z',
+            'last_entry_id' => null,
+        ];
+        self::assertNull(Balance::fromArray($body)->lastEntryId);
+
+        $body['last_entry_id'] = '0192d4e0-7c1a-7b3e-9f00-1a2b3c4d5e71';
+        self::assertSame(
+            '0192d4e0-7c1a-7b3e-9f00-1a2b3c4d5e71',
+            Balance::fromArray($body)->lastEntryId,
+        );
     }
 
     public function testLookupTakesQrTextOrAnUploadButNotNothing(): void
