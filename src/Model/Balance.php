@@ -66,6 +66,12 @@ final class Balance
          * of the credits start to expire. null means no credits are left.
          */
         public readonly ?\DateTimeImmutable $nextExpiresAt = null,
+        /**
+         * The id of the latest credit entry this balance already counts (the
+         * same id as in the credit history). null means there are no entries
+         * yet.
+         */
+        public readonly ?string $lastEntryId = null,
     ) {}
 
     /**
@@ -84,6 +90,7 @@ final class Balance
             Arr::intOrNull($d, 'credits_per_year'),
             array_map(CreditLot::fromArray(...), Arr::objects($d, 'lots')),
             Arr::dateOrNull($d, 'next_expires_at'),
+            Arr::strOrNull($d, 'last_entry_id'),
         );
     }
 }

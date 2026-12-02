@@ -34,8 +34,22 @@ final class SlipCheckRecord
         /** True when the lookup used a credit. Null while it is not settled. */
         public readonly ?bool $charged = null,
         public readonly FreeReason|string|null $freeReason = null,
-        // latency_ms, upstream_ms and checked_elsewhere left the Checkslip
-        // API, so this client does not carry them.
+        /**
+         * The lookup's code for people (CHK-XXXXX-XXXXX), to show and to open
+         * the lookup instead of requestId. Its last character is a check: one
+         * wrong character finds nothing and never opens a different lookup.
+         * The exceptions are I and L, read as 1, and O, read as 0 (a real code
+         * has none of those, nor U).
+         *
+         * The API always sends it, and fromArray() demands it. The default is
+         * only here so that adding the field did not renumber every argument
+         * after it.
+         */
+        public readonly string $code = '',
+        // Three fields the API no longer sends here are left out, and two of
+        // them are left unnamed: they have no x-public anywhere in the
+        // contract, so they are internal names. The third, checked_elsewhere,
+        // lives on the webhook payload alone.
     ) {}
 
     /**
@@ -58,6 +72,7 @@ final class SlipCheckRecord
             Arr::boolOrNull($d, 'charge_confirmed'),
             Arr::boolOrNull($d, 'charged'),
             Enums::ofNullable(FreeReason::class, Arr::strOrNull($d, 'free_reason')),
+            Arr::str($d, 'code'),
         );
     }
 }

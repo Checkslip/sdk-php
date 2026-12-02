@@ -37,6 +37,18 @@ final class SlipCheck
          * working.
          */
         public readonly ?int $retryAfter = null,
+        /**
+         * The lookup's code for people (CHK-XXXXX-XXXXX), to show and to open
+         * the lookup instead of requestId. Its last character is a check: one
+         * wrong character finds nothing and never opens a different lookup.
+         * The exceptions are I and L, read as 1, and O, read as 0 (a real code
+         * has none of those, nor U).
+         *
+         * The API always sends it, and fromArray() demands it. The default is
+         * only here so that adding the field did not renumber every argument
+         * after it, the way this constructor has grown before.
+         */
+        public readonly string $code = '',
     ) {}
 
     /**
@@ -52,6 +64,7 @@ final class SlipCheck
             DuplicateOf::fromNullable(Arr::objOrNull($d, 'duplicate_of')),
             Arr::strOrNull($d, 'client_reference'),
             $retryAfter,
+            Arr::str($d, 'code'),
         );
     }
 

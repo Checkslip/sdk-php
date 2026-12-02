@@ -230,7 +230,7 @@ After you rotate a secret, the old one works for 24 hours and each message carri
 
 | Resource | Methods |
 | --- | --- |
-| `$client->slips` | `lookup`, `get`, `list`, `listAll`, `counts`, and `exports` (`create`, `get`, `downloadPart`) |
+| `$client->slips` | `lookup`, `get`, `list`, `listAll`, `counts`, and `exports` (not available yet: `create`, `get`, `downloadPart`) |
 | `$client->banks` | `list` |
 | `$client->billing` | `balance->get`, `info` (`get`, `update`), `packages->list`, `ledger` (`list`, `listAll`), `orders` (`list`, `listAll`, `get`, `sync`), `receipts` (`list`, `listAll`, `get`) |
 | `$client->usage` | `get` |

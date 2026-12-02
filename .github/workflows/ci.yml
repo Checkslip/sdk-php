@@ -106,3 +106,25 @@ jobs:
       # the API always sends is a field no test has ever seen.
       - name: Compare the fixtures with the document
         run: python3 scripts/check-models.py --repo . --document openapi-published.json --fixtures
+      # check-models.py asks whether a model demands something the document does
+      # not promise. This asks the opposite, which is what Brennan asked for
+      # (pm h-mx6bobcf28b050): a field the document promises that no model here
+      # reads is a field a customer cannot get at through this SDK. Six were
+      # missing when it was first run.
+      - name: Compare the fields the document promises with the models
+        run: python3 scripts/check-parity.py --repo . --document openapi-published.json
+      - name: Prove the parity check can fail
+        run: python3 scripts/check-parity.py --repo . --document openapi-published.json --prove
+      # A third question, not wired in yet: is each field spelled so it can
+      # hold what the document allows? scripts/check-optionality.py (written by
+      # checkslip/qa) answers it, and today it names six fields here that are
+      # spelled looser than the document — Order.code,
+      # Slip.transferred_at_precision, SlipExport.request, UsageCounts.free_other
+      # and the two `kind` fields. Two of those are waiting on an answer about
+      # replayed answers from before the 0.82.0 deploy, so tightening them now
+      # could refuse a body the API can still send.
+      #
+      # It is deliberately not a step yet: adding it while it is red would put
+      # main in a state where a red build means nothing. Run it by hand:
+      #   python3 scripts/check-optionality.py --repo . \
+      #       --document openapi-published.json --lang php
