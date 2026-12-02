@@ -27,10 +27,11 @@ final class Party
         /**
          * The last 4 digits of the account as the bank shows them. It can be
          * null when the bank sends no number, or when the data was erased (see
-         * SlipCheck::$namesErased). When kind is WALLET, it is the last 4
-         * digits of the wallet's phone number. Different accounts can share the
-         * same last 4 digits, so do not use it on its own to identify an
-         * account. Read it only when it is present.
+         * SlipCheck::$namesErased). Different accounts can share the same last
+         * 4 digits, so do not use it on its own to identify an account.
+         *
+         * When kind is WALLET, it is the last 4 digits of the wallet's phone
+         * number.
          */
         public readonly ?string $account,
         /**
@@ -43,12 +44,14 @@ final class Party
          * xxx-x-x1234-x or 12x-x-xx345-6. The same transfer always gives the
          * same value. It can be null when the bank shows no digit, or when the
          * data was erased (see SlipCheck::$namesErased). Do not use it on its
-         * own to identify an account. When kind is WALLET, this is the wallet's
-         * phone number with digits hidden, in the shape xxx-xxx-xxxx, for
-         * example 087-xxx-7711; the digits you see are the ones its source
-         * shows, and we never add one. It is null when the source sends no
-         * number, or sends one that is not a 10-digit phone number, because we
-         * never guess the missing digits. Read it only when it is present.
+         * own to identify an account.
+         *
+         * When kind is WALLET, this is the wallet's phone number with digits
+         * hidden, in the shape xxx-xxx-xxxx, for example 087-xxx-7711; the
+         * digits you see are the ones its source shows, and we never add one.
+         * It is null when the source sends no number, or sends one that is not
+         * a 10-digit phone number, because we never guess the missing digits.
+         * Read it only when it is present.
          */
         public readonly ?string $accountMasked = null,
         /**
