@@ -55,9 +55,12 @@ final class Party
          */
         public readonly ?string $accountMasked = null,
         /**
-         * Where this side's money is held. null when the answer does not carry
-         * this field. Do not assume a bank account then: read $bank and
-         * $wallet, and use whichever one is set.
+         * Where this side's money is held. Every answer carries it; the type
+         * still allows null so that code building a Party itself keeps
+         * working.
+         *
+         * Read $bank and $wallet and use whichever one is set: a kind your
+         * code does not know means neither is.
          */
         public readonly PartyKind|string|null $kind = null,
         /**
