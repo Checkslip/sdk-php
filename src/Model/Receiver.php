@@ -24,7 +24,7 @@ final class Receiver
         public readonly ?string $nameTh,
         public readonly ?string $nameEn,
         /**
-         * The last 4 digits of the receiver's account as the bank shows them.
+         * The last 4 digits of the receiver's account as the source shows them.
          * It can be null when the bank sends no number, when kind is neither
          * BANK_ACCOUNT nor WALLET because the destination is not an account, or
          * when the data was erased (see SlipCheck::$namesErased). Different

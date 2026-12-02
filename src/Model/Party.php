@@ -25,7 +25,7 @@ final class Party
         public readonly ?string $nameTh,
         public readonly ?string $nameEn,
         /**
-         * The last 4 digits of the account as the bank shows them. It can be
+         * The last 4 digits of the account as the source shows them. It can be
          * null when the bank sends no number, or when the data was erased (see
          * SlipCheck::$namesErased). Different accounts can share the same last
          * 4 digits, so do not use it on its own to identify an account.

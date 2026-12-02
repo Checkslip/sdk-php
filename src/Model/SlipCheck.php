@@ -16,6 +16,15 @@ use Checkslip\Internal\Enums;
  * up and found it, see $duplicateOf). Only FOUND uses a credit. Checkslip
  * reports what the source returned; whether to accept the payment is your call,
  * made against your own order.
+ *
+ * The set is open: the API can add a value here later. Treat a value your code
+ * does not know as not FOUND; it does not say the transfer happened. Test for
+ * FOUND, because a test written against NOT_FOUND lets a new value count as a
+ * payment.
+ *
+ *     if ($check->outcome === Outcome::FOUND) {
+ *         // the source showed the transfer
+ *     }
  */
 final class SlipCheck
 {
