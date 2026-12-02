@@ -4,6 +4,13 @@ All notable changes to this package are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses
 [semantic versioning](https://semver.org).
 
+## [0.11.0](https://github.com/Checkslip/sdk-php/compare/v0.10.1...v0.11.0) (2026-12-02)
+
+
+### Documentation
+
+* say what to do when a branch merges behind a release tag ([8930061](https://github.com/Checkslip/sdk-php/commit/8930061a375582d7b71b8f9e541cac4640186297))
+
 ## [0.10.1](https://github.com/Checkslip/sdk-php/compare/v0.10.0...v0.10.1) (2026-12-02)
 
 
