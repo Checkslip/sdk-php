@@ -4,6 +4,13 @@ All notable changes to this package are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses
 [semantic versioning](https://semver.org).
 
+## [0.10.1](https://github.com/Checkslip/sdk-php/compare/v0.10.0...v0.10.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* say what account holds on a wallet slip ([f92ef31](https://github.com/Checkslip/sdk-php/commit/f92ef31931de9c966cdceb5e96a89be7e2125f57))
+
 ## [0.10.0](https://github.com/Checkslip/sdk-php/compare/v0.9.1...v0.10.0) (2026-12-02)
 
 
