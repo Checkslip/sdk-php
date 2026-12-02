@@ -59,7 +59,7 @@ All notable changes to this package are listed here. The format follows
 
 ### Features
 
-* accept wallet slips (API 0.82.0) ([a786cd3](https://github.com/Checkslip/sdk-php/commit/a786cd3ecfac97a1c3d9436733707526c156db39))
+* accept wallet slips ([a786cd3](https://github.com/Checkslip/sdk-php/commit/a786cd3ecfac97a1c3d9436733707526c156db39))
 
 ## [0.9.1](https://github.com/Checkslip/sdk-php/compare/v0.9.0...v0.9.1) (2026-12-01)
 
