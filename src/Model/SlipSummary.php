@@ -26,9 +26,12 @@ final class SlipSummary
         public readonly ?\DateTimeImmutable $transferredAt = null,
         public readonly ?Money $amount = null,
         /**
-         * What sent it. null when the answer does not carry this field. Do
-         * not assume a bank account then: read $senderBank and $senderWallet,
-         * and use whichever one is set.
+         * Where the sender's money is held. Every answer carries it; the
+         * type still allows null so that code building a SlipSummary itself
+         * keeps working.
+         *
+         * Read $senderBank and $senderWallet and use whichever one is set: a
+         * kind your code does not know means neither is.
          */
         public readonly PartyKind|string|null $kind = null,
         /**
