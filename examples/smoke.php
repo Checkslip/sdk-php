@@ -22,8 +22,10 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Checkslip\Client;
+use Checkslip\Enum\EventType;
 use Checkslip\Enum\PartyKind;
 use Checkslip\Exception\CheckslipException;
+use Checkslip\Exception\NotFoundException;
 use Checkslip\Upload;
 
 $failed = 0;
@@ -103,6 +105,108 @@ step('webhook endpoints (webhook:read)', function () use ($client): string {
 
 step('event types (webhook:read)', function () use ($client): string {
     return sprintf('%d event types', count($client->webhooks->eventTypes->list()));
+});
+
+// The only step that writes. Everything it creates is deleted in the same
+// step, including when a check in the middle fails: an endpoint left behind on
+// a real account would keep receiving deliveries.
+//
+// It needs a key that may write webhooks. With a read-only key the API refuses
+// the create and the step says so instead of failing, so one file works with
+// either key.
+step('webhook endpoint lifecycle (webhook:write)', function () use ($client): string {
+    $url = sprintf('https://example.com/checkslip-sdk-smoke/%s', bin2hex(random_bytes(8)));
+    try {
+        // create() already defaults event types to the one the API accepts
+        // here. EventType also holds WebhookTest, which the API refuses in
+        // this field with UNKNOWN_EVENT_TYPE: it is a type the API sends, not
+        // one you can subscribe to.
+        $created = $client->webhooks->endpoints->create(
+            url: $url,
+            eventTypes: [EventType::SlipChecked],
+            description: 'checkslip SDK smoke test, deleted in the same run',
+        );
+    } catch (CheckslipException $e) {
+        if ($e->errorCode === 'FORBIDDEN') {
+            return 'skipped: this key cannot write webhooks';
+        }
+        if ($e->errorCode === 'ENDPOINT_LIMIT_REACHED') {
+            return 'skipped: the account is at its endpoint limit, so nothing was created';
+        }
+        throw $e;
+    }
+
+    $done = [];
+    $deleted = false;
+    try {
+        if ($created->endpoint->url !== $url) {
+            throw new RuntimeException(sprintf('url came back as %s', $created->endpoint->url));
+        }
+        // Whether the secret arrived is worth checking. The value itself is
+        // never printed.
+        if ($created->secret === '') {
+            throw new RuntimeException('create returned no secret');
+        }
+        $done[] = 'created ' . $created->endpoint->id;
+
+        $fetched = $client->webhooks->endpoints->get($created->endpoint->id);
+        if ($fetched->url !== $url) {
+            throw new RuntimeException(sprintf('get returned %s', $fetched->url));
+        }
+        if (!$fetched->enabled) {
+            throw new RuntimeException('a new endpoint should be enabled');
+        }
+        $hintBefore = $fetched->secretHint;
+
+        $note = 'checkslip SDK smoke test, updated then deleted';
+        $updated = $client->webhooks->endpoints->update($created->endpoint->id, description: $note);
+        if ($updated->description !== $note) {
+            throw new RuntimeException('update did not return the new description');
+        }
+        $done[] = 'updated';
+
+        $rotation = $client->webhooks->endpoints->rotateSecret($created->endpoint->id);
+        if ($rotation->previousSecretExpiresAt === null) {
+            throw new RuntimeException('rotation did not say when the old secret stops signing');
+        }
+        $afterRotation = $client->webhooks->endpoints->get($created->endpoint->id);
+        if ($afterRotation->secretHint === $hintBefore) {
+            throw new RuntimeException('the secret hint did not change, so the secret may not have');
+        }
+        $done[] = 'secret rotated';
+
+        $delivery = $client->webhooks->endpoints->sendTest($created->endpoint->id);
+        $done[] = 'test delivery ' . $delivery->id;
+
+        // Deleted here, not only in the finally, so that the delete is itself
+        // checked and the endpoint is gone before the next step runs.
+        $client->webhooks->endpoints->delete($created->endpoint->id);
+        $deleted = true;
+        $done[] = 'deleted';
+
+        try {
+            $client->webhooks->endpoints->get($created->endpoint->id);
+            throw new RuntimeException('the endpoint is still readable after delete');
+        } catch (NotFoundException) {
+            $done[] = 'gone';
+        }
+    } finally {
+        // The safety net for a check that failed before the delete above. It
+        // reports rather than throws: it must not replace the failure that led
+        // here, and it has to be said out loud because it leaves something
+        // behind on a real account.
+        if (!$deleted) {
+            try {
+                $client->webhooks->endpoints->delete($created->endpoint->id);
+            } catch (CheckslipException $e) {
+                if ($e->errorCode !== 'ENDPOINT_NOT_FOUND') {
+                    printf("      LEFT BEHIND: delete %s failed: %s\n", $created->endpoint->id, $e->getMessage());
+                }
+            }
+        }
+    }
+
+    return implode(', ', $done);
 });
 
 $image = getenv('CHECKSLIP_SMOKE_IMAGE');
