@@ -17,7 +17,7 @@ final class Balance
         /**
          * All the credits the account has now, the sum of $creditsLeft over
          * every lot in $lots. A slip lookup (looking up the transfer's data
-         * with the bank) uses 1 credit only when a matching transfer is found.
+         * with the source) uses 1 credit only when a matching transfer is found.
          */
         public readonly int $credits,
         /**
