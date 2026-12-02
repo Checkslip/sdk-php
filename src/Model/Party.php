@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Checkslip\Model;
 
+use Checkslip\Enum\PartyKind;
 use Checkslip\Internal\Arr;
+use Checkslip\Internal\Enums;
 
 /**
  * The sender of a transfer, as the bank reports it. Names and the account
@@ -13,7 +15,13 @@ use Checkslip\Internal\Arr;
 final class Party
 {
     public function __construct(
-        public readonly Bank $bank,
+        /**
+         * This side's bank. It is null when the kind is WALLET, because the
+         * money is in a wallet, not at a bank, so have your code check $kind
+         * before reading this field rather than assuming a bank is always
+         * there.
+         */
+        public readonly ?Bank $bank,
         public readonly ?string $nameTh,
         public readonly ?string $nameEn,
         /**
@@ -35,6 +43,17 @@ final class Party
          * erased. Do not use it on its own to identify an account.
          */
         public readonly ?string $accountMasked = null,
+        /**
+         * Where this side's money is held. null when the answer does not carry
+         * this field. Do not assume a bank account then: read $bank and
+         * $wallet, and use whichever one is set.
+         */
+        public readonly PartyKind|string|null $kind = null,
+        /**
+         * This side's wallet, present only when the kind is WALLET. It is null
+         * for a bank account.
+         */
+        public readonly ?Wallet $wallet = null,
     ) {}
 
     /**
@@ -42,12 +61,17 @@ final class Party
      */
     public static function fromArray(array $d): self
     {
+        $bank = Arr::objOrNull($d, 'bank');
+        $wallet = Arr::objOrNull($d, 'wallet');
+
         return new self(
-            Bank::fromArray(Arr::obj($d, 'bank')),
+            $bank !== null ? Bank::fromArray($bank) : null,
             Arr::strOrNull($d, 'name_th'),
             Arr::strOrNull($d, 'name_en'),
             Arr::strOrNull($d, 'account'),
             Arr::strOrNull($d, 'account_masked'),
+            Enums::ofNullable(PartyKind::class, Arr::strOrNull($d, 'kind')),
+            $wallet !== null ? Wallet::fromArray($wallet) : null,
         );
     }
 }
