@@ -7,8 +7,40 @@ All notable changes to this package are listed here. The format follows
 ## [0.11.0](https://github.com/Checkslip/sdk-php/compare/v0.10.1...v0.11.0) (2026-12-02)
 
 
+### Features
+
+* carry every field the document promises ([cbfcc96](https://github.com/Checkslip/sdk-php/commit/cbfcc96))
+
+    `SlipCheck::$code` and `SlipCheckRecord::$code`, the lookup's code for
+    people; `DuplicateOf::$code`, which is null once that first lookup is past
+    your history; `Balance::$lastEntryId`; `EvidenceExport::$createdBy`, with a
+    new `ExportCreator`; and `Order::$discount`, with a new `Discount` carrying
+    the document's own warning: do not take it off `$amount` again, `$amount`
+    is what the order asks for.
+
+    New fields go at the end of each constructor, the way this package has
+    grown them before, so positional construction does not renumber. A field
+    the document requires therefore has a default in the signature;
+    `fromArray()` still demands the key, and each docblock says so.
+
+
+### Bug Fixes
+
+* say what account and account_masked hold on a wallet slip ([198ba1e](https://github.com/Checkslip/sdk-php/commit/198ba1e))
+
+    Both described only the bank case. When `$kind` is `WALLET` they carry the
+    wallet's phone number, masked as `xxx-xxx-xxxx` rather than
+    `xxx-x-xxxxx-x`, so code written from the old text splits on the dash
+    expecting four groups and gets three. `Receiver`'s copies were wrong
+    rather than incomplete: they said the fields are null "when $kind is not
+    BANK_ACCOUNT", where the document says null when `$kind` is neither
+    `BANK_ACCOUNT` nor `WALLET`. For a wallet they hold digits.
+
+
 ### Documentation
 
+* say when a nullable field spelled as a value is actually a bug ([bd133b7](https://github.com/Checkslip/sdk-php/commit/bd133b7))
+* put the wallet case in its own paragraph ([91ad1ab](https://github.com/Checkslip/sdk-php/commit/91ad1ab))
 * say what to do when a branch merges behind a release tag ([8930061](https://github.com/Checkslip/sdk-php/commit/8930061a375582d7b71b8f9e541cac4640186297))
 
 ## [0.10.1](https://github.com/Checkslip/sdk-php/compare/v0.10.0...v0.10.1) (2026-12-02)
