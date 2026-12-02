@@ -8,12 +8,16 @@ use Checkslip\Enum\CustomerFreeReason;
 use Checkslip\Enum\ExportColumn;
 use Checkslip\Enum\FreeReason;
 use Checkslip\Enum\Outcome;
+use Checkslip\Enum\PartyKind;
 use Checkslip\Enum\ReceiverKind;
+use Checkslip\Enum\TimePrecision;
 use Checkslip\Exception\UnprocessableEntityException;
+use Checkslip\Model\Bank;
 use Checkslip\Model\Slip;
 use Checkslip\Model\SlipCheck;
 use Checkslip\Model\SlipCheckRecord;
 use Checkslip\Model\SlipSummary;
+use Checkslip\Model\Wallet;
 use Checkslip\Tests\TestCase;
 use Checkslip\Upload;
 use GuzzleHttp\Psr7\Response;
@@ -48,6 +52,7 @@ final class SlipsTest extends TestCase
         self::assertSame('630210534087', $slip->transRef);
         self::assertSame(5000, $slip->amount->satang);
         self::assertSame('50.00', $slip->amount->toBaht());
+        self::assertInstanceOf(Bank::class, $slip->sender->bank, 'a bank slip carries a sender bank');
         self::assertSame('KKP', $slip->sender->bank->code);
         self::assertSame('069', $slip->sender->bank->botCode);
         self::assertSame('MR. SOMCHAI J', $slip->sender->nameEn);
@@ -91,6 +96,7 @@ final class SlipsTest extends TestCase
 
         self::assertTrue($check->isDuplicate());
         self::assertInstanceOf(SlipSummary::class, $check->slip);
+        self::assertInstanceOf(Bank::class, $check->slip->senderBank, 'a bank slip carries a sender bank');
         self::assertSame('KKP', $check->slip->senderBank->code);
         self::assertSame('0192d4e0-7c1a-7b3e-9f00-1a2b3c4d5e6f', $check->duplicateOf?->requestId);
     }
@@ -285,4 +291,73 @@ final class SlipsTest extends TestCase
         $this->expectException(\InvalidArgumentException::class);
         $this->client()->slips->exports->create(columns: []);
     }
+
+    public function testWalletSlipDecodesWithoutABank(): void
+    {
+        $this->http->addResponse(self::json(200, self::fixture('lookup-found-wallet')));
+
+        $check = $this->client()->slips->lookup(slip: '0033000600000101030690');
+
+        self::assertInstanceOf(Slip::class, $check->slip);
+        $sender = $check->slip->sender;
+        self::assertSame(PartyKind::Wallet, $sender->kind);
+        self::assertNull($sender->bank, 'a wallet has no bank');
+        self::assertInstanceOf(Wallet::class, $sender->wallet);
+        self::assertSame('TRUEMONEY', $sender->wallet->code);
+        // The wallet's phone number is the one masked field it has.
+        self::assertSame('087-xxx-7711', $sender->accountMasked);
+        self::assertSame('ค่าอาหาร', $check->slip->senderNote);
+        self::assertSame(TimePrecision::Minute, $check->slip->transferredAtPrecision);
+    }
+
+    /**
+     * The document's own found_wallet example: a wallet sent to a wallet, so
+     * the receiver carries kind WALLET and no bank either. ReceiverKind gained
+     * WALLET in the same release.
+     */
+    public function testAWalletReceiverDecodesWithoutABank(): void
+    {
+        $this->http->addResponse(self::json(200, self::fixture('lookup-found-wallet-to-wallet')));
+
+        $check = $this->client()->slips->lookup(slip: '0033000600000101030690');
+
+        self::assertInstanceOf(Slip::class, $check->slip);
+        $receiver = $check->slip->receiver;
+        self::assertSame(ReceiverKind::Wallet, $receiver->kind);
+        self::assertNull($receiver->bank, 'a wallet receiver has no bank');
+        self::assertInstanceOf(Wallet::class, $receiver->wallet);
+        self::assertSame('TRUEMONEY', $receiver->wallet->code);
+        self::assertSame('097-xxx-9754', $receiver->accountMasked);
+        // Both sides are wallets here, so neither carries a name.
+        self::assertNull($receiver->nameTh);
+        self::assertNull($receiver->nameEn);
+    }
+
+    public function testWalletSummaryDecodesWithoutASenderBank(): void
+    {
+        $this->http->addResponse(self::json(200, self::fixture('lookup-duplicate-wallet')));
+
+        $check = $this->client()->slips->lookup(slip: '0033000600000101030690');
+
+        self::assertInstanceOf(SlipSummary::class, $check->slip);
+        self::assertSame(PartyKind::Wallet, $check->slip->kind);
+        self::assertNull($check->slip->senderBank, 'a wallet summary has no sender bank');
+        self::assertInstanceOf(Wallet::class, $check->slip->senderWallet);
+        self::assertSame('TRUEMONEY', $check->slip->senderWallet->code);
+    }
+
+    public function testAnAnswerWithoutTheWalletFieldsStillDecodes(): void
+    {
+        $this->http->addResponse(self::json(200, self::fixture('lookup-found')));
+
+        $check = $this->client()->slips->lookup(slip: '0033000600000101030690');
+
+        self::assertInstanceOf(Slip::class, $check->slip);
+        self::assertNull($check->slip->sender->kind, 'no kind on an older answer');
+        self::assertNull($check->slip->sender->wallet);
+        self::assertNull($check->slip->senderNote);
+        self::assertNull($check->slip->transferredAtPrecision);
+        self::assertInstanceOf(Bank::class, $check->slip->sender->bank, 'a bank slip still has its bank');
+    }
+
 }

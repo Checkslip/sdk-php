@@ -47,7 +47,7 @@ if ($check->isFound() && $check->slip instanceof Slip) {
     $sender = $check->slip->sender;
     $receiver = $check->slip->receiver;
     echo $check->slip->amount->toBaht(), " THB\n";
-    echo 'from ', $sender->nameEn, ' at ', $sender->bank->code, "\n";
+    echo 'from ', $sender->nameEn, "\n";
     echo 'to ', $receiver->nameEn, ' ', $receiver->account, "\n";
 }
 ```

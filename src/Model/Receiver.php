@@ -9,13 +9,17 @@ use Checkslip\Internal\Arr;
 use Checkslip\Internal\Enums;
 
 /**
- * Who received the transfer. $bank is null when the money did not go to a bank
- * account (for example a PromptPay e-wallet).
+ * Who received the transfer. $bank is null whenever $kind is not BANK_ACCOUNT,
+ * because the destination is not an account whose bank we can name.
  */
 final class Receiver
 {
     public function __construct(
         public readonly ReceiverKind|string $kind,
+        /**
+         * The receiver's bank. null whenever $kind is not BANK_ACCOUNT,
+         * because the destination is not an account whose bank we can name.
+         */
         public readonly ?Bank $bank,
         public readonly ?string $nameTh,
         public readonly ?string $nameEn,
@@ -41,6 +45,11 @@ final class Receiver
          * to identify an account.
          */
         public readonly ?string $accountMasked = null,
+        /**
+         * The receiver's wallet, present only when $kind is WALLET. It is
+         * null for every other kind.
+         */
+        public readonly ?Wallet $wallet = null,
     ) {}
 
     /**
@@ -49,6 +58,7 @@ final class Receiver
     public static function fromArray(array $d): self
     {
         $bank = Arr::objOrNull($d, 'bank');
+        $wallet = Arr::objOrNull($d, 'wallet');
 
         return new self(
             Enums::of(ReceiverKind::class, Arr::str($d, 'kind')),
@@ -57,6 +67,7 @@ final class Receiver
             Arr::strOrNull($d, 'name_en'),
             Arr::strOrNull($d, 'account'),
             Arr::strOrNull($d, 'account_masked'),
+            $wallet !== null ? Wallet::fromArray($wallet) : null,
         );
     }
 }
