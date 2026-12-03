@@ -4,6 +4,13 @@ All notable changes to this package are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses
 [semantic versioning](https://semver.org).
 
+## [0.12.0](https://github.com/Checkslip/sdk-php/compare/v0.11.1...v0.12.0) (2026-12-03)
+
+
+### Features
+
+* read the English description of a webhook event type ([48c136a](https://github.com/Checkslip/sdk-php/commit/48c136aae297e473244a4222c5198c913ba318a7))
+
 ## [0.11.1](https://github.com/Checkslip/sdk-php/compare/v0.11.0...v0.11.1) (2026-12-03)
 
 
@@ -11,7 +18,7 @@ All notable changes to this package are listed here. The format follows
 
 * give the lookup one Thai name, and both reasons for a 503 ([6bc09c4](https://github.com/Checkslip/sdk-php/commit/6bc09c4d771051da66055172e73e08033ddc35d1))
 * name both reasons a lookup can answer 503 ([f0869d5](https://github.com/Checkslip/sdk-php/commit/f0869d51cf1d59465a4e1faed7821b5dc291baa1))
-* one Thai name for a lookup, superseding above ([8a1ef4f](https://github.com/Checkslip/sdk-php/commit/8a1ef4f78eecc9f6059a676cda89bf8e6157d928))
+* use the API's own Thai word for a lookup in the Thai docs ([8a1ef4f](https://github.com/Checkslip/sdk-php/commit/8a1ef4f78eecc9f6059a676cda89bf8e6157d928))
 * say an unknown outcome is not a payment, and name the source ([fd7c43b](https://github.com/Checkslip/sdk-php/commit/fd7c43b95745346ec5da595bb57ef6fd9aedd09e))
 * say the source in the docs, and finish the 503 reason list ([a891612](https://github.com/Checkslip/sdk-php/commit/a891612b3df44b62b005e990098ad86b79e1c35b))
 * say the source in the masked-account line ([88687aa](https://github.com/Checkslip/sdk-php/commit/88687aac471aa913ae52bf449d628f36409ed01d))
