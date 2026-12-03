@@ -125,7 +125,7 @@ final class ContractTest extends TestCase
             'code' => 'KKP', 'bot_code' => '069', 'name_th' => 'a', 'name_en' => 'b',
             'supported_since' => '2026-01-01', 'landing_page' => true, 'lookback_days' => 90,
         ]]]));
-        $this->http->addResponse(self::json(200, ['items' => [['type' => 'slip.checked', 'description' => 'd', 'subscribable' => true]]]));
+        $this->http->addResponse(self::json(200, ['items' => [['type' => 'slip.checked', 'description' => 'd', 'description_en' => 'd', 'subscribable' => true]]]));
         $this->http->addResponse(self::json(200, self::fixture('packages')));
         $client = $this->client();
 
