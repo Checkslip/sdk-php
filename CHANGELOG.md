@@ -9,7 +9,6 @@ All notable changes to this package are listed here. The format follows
 
 ### Features
 
-* read the supported wallets from the banks list ([74f5f82](https://github.com/Checkslip/sdk-php/commit/74f5f8281b2fe08d7623d256b9d3df08cafec32c))
 * read the supported wallets from the banks list ([966778d](https://github.com/Checkslip/sdk-php/commit/966778d592bc32dde1d46b478d5b73e9f2a0245f))
 
 
@@ -17,6 +16,11 @@ All notable changes to this package are listed here. The format follows
 
 * say the name is null per script, not per slip ([01263d5](https://github.com/Checkslip/sdk-php/commit/01263d57e924ad005564757d2e9305fa484f4df2))
 * say what account and accountMasked each return ([130d67b](https://github.com/Checkslip/sdk-php/commit/130d67b08ad3b5c01cbec313d6ec3b382c35f6a2))
+
+
+### Documentation
+
+* when `$kind` is `WALLET`, `$accountMasked` is the wallet's phone number with digits hidden, for example 087-xxx-7711, not an account number, so do not label it to your users as one
 
 ## [0.12.0](https://github.com/Checkslip/sdk-php/compare/v0.11.1...v0.12.0) (2026-12-03)
 
