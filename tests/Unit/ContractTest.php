@@ -27,14 +27,17 @@ final class ContractTest extends TestCase
 {
     /**
      * Every canonical resource.method, spelled the PHP way: 39 operations,
-     * 9 listAll generators and the local webhooks.verify.
+     * 9 listAll generators and the local webhooks.verify, plus banks.wallets,
+     * which is a second reading of one of those operations rather than a
+     * fortieth: GET /api/banks answers with the banks and the wallets, and
+     * each method hands back one of the two lists.
      *
      * @var list<string>
      */
     private const CANONICAL = [
         'slips.lookup', 'slips.get', 'slips.list', 'slips.listAll', 'slips.counts',
         'slips.exports.create', 'slips.exports.get', 'slips.exports.downloadPart',
-        'banks.list',
+        'banks.list', 'banks.wallets',
         'billing.balance.get',
         'billing.info.get', 'billing.info.update',
         'billing.packages.list',
@@ -98,9 +101,9 @@ final class ContractTest extends TestCase
         return $found;
     }
 
-    public function testTheTableHas49Names(): void
+    public function testTheTableHas50Names(): void
     {
-        self::assertCount(49, array_unique(self::CANONICAL));
+        self::assertCount(50, array_unique(self::CANONICAL));
     }
 
     public function testEveryCanonicalMethodExists(): void
@@ -117,6 +120,45 @@ final class ContractTest extends TestCase
         $extra = array_values(array_diff($this->surface(), self::CANONICAL));
         sort($extra);
         self::assertSame([], $extra);
+    }
+
+    /**
+     * The wallets the banks list carries, in both shapes the SDK can meet:
+     * the field present, and the field absent. Absent is not hypothetical —
+     * the route answered without it until the deploy that added it — and it
+     * has to read as no wallets rather than as an error.
+     */
+    public function testWalletsAreReadApartFromTheBanks(): void
+    {
+        $this->http->addResponse(self::json(200, [
+            'items' => [[
+                'code' => 'KKP', 'bot_code' => '069', 'name_th' => 'a', 'name_en' => 'b',
+                'supported_since' => '2026-01-01', 'landing_page' => true, 'lookback_days' => 90,
+            ]],
+            'wallets' => [[
+                'code' => 'TRUEMONEY', 'name_th' => 'ทรูมันนี่ วอลเล็ท',
+                'name_en' => 'TrueMoney Wallet', 'supported_since' => '2026-12-02',
+                'lookback_days' => null,
+            ]],
+        ]));
+        $wallets = $this->client()->banks->wallets();
+
+        self::assertCount(1, $wallets);
+        self::assertSame('TRUEMONEY', $wallets[0]->code);
+        self::assertSame('TrueMoney Wallet', $wallets[0]->nameEn);
+        self::assertSame('2026-12-02', $wallets[0]->supportedSince->format('Y-m-d'));
+        // null means nobody has measured it, which is not zero days.
+        self::assertNull($wallets[0]->lookbackDays);
+    }
+
+    public function testABanksAnswerWithoutWalletsReadsAsNone(): void
+    {
+        $this->http->addResponse(self::json(200, ['items' => [[
+            'code' => 'KKP', 'bot_code' => '069', 'name_th' => 'a', 'name_en' => 'b',
+            'supported_since' => '2026-01-01', 'landing_page' => true, 'lookback_days' => 90,
+        ]]]));
+
+        self::assertSame([], $this->client()->banks->wallets());
     }
 
     public function testBareItemsAreUnwrappedAndThePackageListIsNot(): void
