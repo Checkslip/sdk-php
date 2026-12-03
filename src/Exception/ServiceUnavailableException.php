@@ -8,7 +8,7 @@ use Psr\Http\Message\ResponseInterface;
 
 /**
  * HTTP 503, for example UNAVAILABLE (there is no definite answer from the
- * banking system right now) or CREDIT_UNAVAILABLE. Carries Retry-After when
+ * source right now) or CREDIT_UNAVAILABLE. Carries Retry-After when
  * the API sent one.
  *
  * An UNAVAILABLE lookup also carries $reason, which says why there is no
