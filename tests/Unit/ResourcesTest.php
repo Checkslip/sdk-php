@@ -278,7 +278,7 @@ final class ResourcesTest extends TestCase
 
     public function testEventTypes(): void
     {
-        $this->http->addResponse(self::json(200, ['items' => [['type' => 'slip.checked', 'description' => 'A lookup finished', 'subscribable' => true]]]));
+        $this->http->addResponse(self::json(200, ['items' => [['type' => 'slip.checked', 'description' => 'A lookup finished', 'description_en' => 'A lookup finished', 'subscribable' => true]]]));
         $types = $this->client()->webhooks->eventTypes->list();
 
         self::assertSame(EventType::SlipChecked, $types[0]->type);
