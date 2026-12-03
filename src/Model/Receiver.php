@@ -58,10 +58,11 @@ final class Receiver
          * number. Which digits, and how many, depends on the account holder's
          * bank, because each bank hides different digits, for example
          * xxx-x-x1234-x or 12x-x-xx345-6. The same transfer always gives the
-         * same value. It can be null when the bank shows no digit, when kind is
-         * neither BANK_ACCOUNT nor WALLET, or when the data was erased (see
-         * SlipCheck::$namesErased). Do not use it on its own to identify an
-         * account.
+         * same value. It can be null when the bank shows no digit, or when
+         * the data was erased (see SlipCheck::$namesErased), and it is always
+         * null when kind is neither BANK_ACCOUNT nor WALLET, because the
+         * destination is not an account. Do not use it on its own to identify
+         * an account.
          *
          * When kind is WALLET, this is the wallet's phone number with digits
          * hidden, in the shape xxx-xxx-xxxx, for example 087-xxx-7711; the
