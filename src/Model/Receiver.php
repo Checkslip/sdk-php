@@ -36,15 +36,18 @@ final class Receiver
          */
         public readonly ?string $nameEn,
         /**
-         * The last 4 digits of the receiver's account as the source shows them.
-         * It can be null when the bank sends no number, when kind is neither
-         * BANK_ACCOUNT nor WALLET because the destination is not an account, or
-         * when the data was erased (see SlipCheck::$namesErased). Different
-         * accounts can share the same last 4 digits, so do not use it on its
-         * own to identify an account.
+         * When kind is BANK_ACCOUNT, the last 4 digits of the receiver's
+         * account as the bank shows them; null when the bank sends no number.
+         * When kind is WALLET, the last 4 digits of the wallet's phone
+         * number; null when the source sends no number. These digits are the
+         * last 4 of a phone number, not of an account number, so do not label
+         * them to your users as an account number. For any other kind
+         * (BILL_PAYMENT, NOT_BANK_ACCOUNT, or a word your code does not know)
+         * it is always null, because the destination is not an account.
          *
-         * When kind is WALLET, it is the last 4 digits of the wallet's phone
-         * number.
+         * It can also be null when the data was erased (see
+         * SlipCheck::$namesErased). Different accounts can share the same
+         * last 4 digits, so do not use it on its own to identify an account.
          */
         public readonly ?string $account,
         /**
