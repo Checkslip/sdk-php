@@ -21,7 +21,19 @@ final class Receiver
          * because the destination is not an account whose bank we can name.
          */
         public readonly ?Bank $bank,
+        /**
+         * Name in Thai as the source returned it, usually shortened. It is
+         * null when the source sends no name in that script, when the names
+         * were erased (see SlipCheck::$namesErased), and always when $kind is
+         * WALLET, because a wallet slip carries no names.
+         */
         public readonly ?string $nameTh,
+        /**
+         * Name in English as the source returned it, usually shortened. It is
+         * null when the source sends no name in that script, when the names
+         * were erased (see SlipCheck::$namesErased), and always when $kind is
+         * WALLET, because a wallet slip carries no names.
+         */
         public readonly ?string $nameEn,
         /**
          * The last 4 digits of the receiver's account as the source shows them.

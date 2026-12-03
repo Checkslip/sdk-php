@@ -9,8 +9,9 @@ use Checkslip\Internal\Arr;
 use Checkslip\Internal\Enums;
 
 /**
- * The sender of a transfer, as the source reports it. Names and the account
- * number come back masked by the bank (for example "MR. SOMCHAI J", "0439").
+ * One side of a transfer as the source returned it — the source being whoever
+ * issued the slip, today a bank or a wallet. Names and the account number come
+ * back partly masked, as the source returned them.
  */
 final class Party
 {
@@ -22,7 +23,19 @@ final class Party
          * there.
          */
         public readonly ?Bank $bank,
+        /**
+         * Name in Thai as the source returned it, usually shortened. It is
+         * null when the source sends no name in that script, when the names
+         * were erased (see SlipCheck::$namesErased), and always when $kind is
+         * WALLET, because a wallet slip carries no names.
+         */
         public readonly ?string $nameTh,
+        /**
+         * Name in English as the source returned it, usually shortened. It is
+         * null when the source sends no name in that script, when the names
+         * were erased (see SlipCheck::$namesErased), and always when $kind is
+         * WALLET, because a wallet slip carries no names.
+         */
         public readonly ?string $nameEn,
         /**
          * The last 4 digits of the account as the source shows them. It can be
