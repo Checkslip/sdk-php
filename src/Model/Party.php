@@ -69,7 +69,9 @@ final class Party
          * digits you see are the ones its source shows, and we never add one.
          * It is null when the source sends no number, or sends one that is not
          * a 10-digit phone number, because we never guess the missing digits.
-         * Read it only when it is present.
+         * Read it only when it is present. For any other kind (a word your
+         * code does not know), do not read it as an account number or a phone
+         * number.
          */
         public readonly ?string $accountMasked = null,
         /**
