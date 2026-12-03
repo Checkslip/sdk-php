@@ -4,6 +4,13 @@ All notable changes to this package are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses
 [semantic versioning](https://semver.org).
 
+## [0.12.0](https://github.com/Checkslip/sdk-php/compare/v0.11.1...v0.12.0) (2026-12-03)
+
+
+### Features
+
+* read the English description of a webhook event type ([48c136a](https://github.com/Checkslip/sdk-php/commit/48c136aae297e473244a4222c5198c913ba318a7))
+
 ## [0.11.1](https://github.com/Checkslip/sdk-php/compare/v0.11.0...v0.11.1) (2026-12-03)
 
 
