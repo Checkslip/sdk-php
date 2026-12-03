@@ -4,6 +4,24 @@ All notable changes to this package are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses
 [semantic versioning](https://semver.org).
 
+## [0.11.1](https://github.com/Checkslip/sdk-php/compare/v0.11.0...v0.11.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* give the lookup one Thai name, and both reasons for a 503 ([6bc09c4](https://github.com/Checkslip/sdk-php/commit/6bc09c4d771051da66055172e73e08033ddc35d1))
+* name both reasons a lookup can answer 503 ([f0869d5](https://github.com/Checkslip/sdk-php/commit/f0869d51cf1d59465a4e1faed7821b5dc291baa1))
+* one Thai name for a lookup, superseding above ([8a1ef4f](https://github.com/Checkslip/sdk-php/commit/8a1ef4f78eecc9f6059a676cda89bf8e6157d928))
+* say an unknown outcome is not a payment, and name the source ([fd7c43b](https://github.com/Checkslip/sdk-php/commit/fd7c43b95745346ec5da595bb57ef6fd9aedd09e))
+* say the source in the docs, and finish the 503 reason list ([a891612](https://github.com/Checkslip/sdk-php/commit/a891612b3df44b62b005e990098ad86b79e1c35b))
+* say the source in the masked-account line ([88687aa](https://github.com/Checkslip/sdk-php/commit/88687aac471aa913ae52bf449d628f36409ed01d))
+* say the source in the package description, and list wallet ([906718c](https://github.com/Checkslip/sdk-php/commit/906718c99c25989e2b781f4a1915c81f5aee9122))
+* say the source in the Thai rows the English pass missed ([b63f33c](https://github.com/Checkslip/sdk-php/commit/b63f33cb17013f6890bf21e05fdfca9f7277d884))
+* say the source wherever a wallet can answer, in both languages ([01b2796](https://github.com/Checkslip/sdk-php/commit/01b279622d51837b0c8691e761a8bcfeba4d7ba5))
+* say the source, not the bank, where a wallet can answer ([3cdfd31](https://github.com/Checkslip/sdk-php/commit/3cdfd3144a45a6e460d5f048ab76b573e9eb373e))
+* scope the NOT_SEEN wording to a bank slip ([4c35fe5](https://github.com/Checkslip/sdk-php/commit/4c35fe5b8afd5f48ab10b649c71cfa5dd4604073))
+* send each README to the docs in its own language ([18e75ef](https://github.com/Checkslip/sdk-php/commit/18e75ef278a51f250be4a9b98e84b04bc2490d1d))
+
 ## [0.11.0](https://github.com/Checkslip/sdk-php/compare/v0.10.1...v0.11.0) (2026-12-02)
 
 
