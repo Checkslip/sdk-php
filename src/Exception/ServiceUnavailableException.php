@@ -37,8 +37,9 @@ class ServiceUnavailableException extends ServerException
         public readonly ?int $retryAfter = null,
         /**
          * Why this lookup has not settled whether a matching transfer exists;
-         * sent with UNAVAILABLE only. "NOT_SEEN" means the banking system does
-         * not show this transfer at the time of the lookup. "SOURCE_DOWN"
+         * sent with UNAVAILABLE only. "NOT_SEEN" means that,
+         * for a bank slip, the bank does not show this transfer at the time of
+         * the lookup. "SOURCE_DOWN"
          * means no usable answer from the source. null when the API
          * sent no reason, which is what an UNAVAILABLE from a failure of ours
          * looks like; handle that, and a word you do not know, like
