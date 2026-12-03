@@ -38,13 +38,18 @@ final class Party
          */
         public readonly ?string $nameEn,
         /**
-         * The last 4 digits of the account as the source shows them. It can be
-         * null when the bank sends no number, or when the data was erased (see
-         * SlipCheck::$namesErased). Different accounts can share the same last
-         * 4 digits, so do not use it on its own to identify an account.
-         *
-         * When kind is WALLET, it is the last 4 digits of the wallet's phone
+         * When kind is BANK_ACCOUNT, the last 4 digits of the account as the
+         * bank shows them; null when the bank sends no number. When kind is
+         * WALLET, the last 4 digits of the wallet's phone number; null when
+         * the source sends no number. These digits are the last 4 of a phone
+         * number, not of an account number, so do not label them to your
+         * users as an account number. For any other kind (a word your code
+         * does not know), do not read it as an account number or a phone
          * number.
+         *
+         * It can also be null when the data was erased (see
+         * SlipCheck::$namesErased). Different accounts can share the same
+         * last 4 digits, so do not use it on its own to identify an account.
          */
         public readonly ?string $account,
         /**
