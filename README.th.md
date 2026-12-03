@@ -256,5 +256,5 @@ $checkslip = new Client(
 ## ลิงก์
 
 - เอกสาร: https://checkslip.com/docs
-- API reference: https://checkslip.com/en/docs/reference
+- API reference: https://checkslip.com/docs/reference
 - SDK ภาษาอื่น: [JavaScript](https://github.com/Checkslip/sdk-js), [Go](https://github.com/Checkslip/sdk-go), [Rust](https://github.com/Checkslip/sdk-rust)
