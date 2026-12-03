@@ -52,7 +52,7 @@ if ($check->isFound() && $check->slip instanceof Slip) {
 }
 ```
 
-Amounts come back in satang (100 satang = 1 baht); `toBaht()` formats them. Account numbers come back as their last 4 digits, as far as the source shows them.
+Amounts come back in satang (100 satang = 1 baht); `toBaht()` formats them. `account` is the last 4 digits, as far as the source shows them, and for a wallet those are the last 4 of its phone number. `accountMasked` is the same number with digits hidden in their real places, like `12x-x-xx345-6`, so it is not the last 4.
 
 ### Look up a slip from an image
 
