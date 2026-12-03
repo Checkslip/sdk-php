@@ -2,7 +2,7 @@
 
 [ภาษาไทย](./README.th.md)
 
-The official PHP client for the [Checkslip API](https://checkslip.com/docs).
+The official PHP client for the [Checkslip API](https://checkslip.com/en/docs).
 
 Checkslip looks up Thai transfer slips. You send the text of the QR code on a slip, or a photo of the slip, and Checkslip returns what the source holds for that transfer: amount, time, sender and receiver, as far as it shows them. Whether to accept the payment is your decision, made against your own order.
 
@@ -255,6 +255,6 @@ $checkslip = new Client(
 
 ## Links
 
-- Documentation: https://checkslip.com/docs
+- Documentation: https://checkslip.com/en/docs
 - API reference: https://checkslip.com/en/docs/reference
 - Other SDKs: [JavaScript](https://github.com/Checkslip/sdk-js), [Go](https://github.com/Checkslip/sdk-go), [Rust](https://github.com/Checkslip/sdk-rust)
