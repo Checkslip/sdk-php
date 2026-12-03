@@ -83,7 +83,7 @@ Pass the QR text or an image, not both.
 | `FOUND`     | The source returned the transfer. Details are in `$check->slip`.                                | 1           |
 | `NOT_FOUND` | No transfer matching this slip at the time of the lookup.                                      | 0           |
 | `DUPLICATE` | This account already looked this transfer up and found it, within the time we keep transfer references · `$check->duplicateOf` points to the check that found it | 0           |
-| `PENDING`   | Not in use yet. A lookup is answered in one call, so when the source does not show the transfer the API answers with a 503 `UNAVAILABLE` error and does not look again. The value stays in the type, so existing code still compiles. `$check->retryAfter` is deprecated and is always `null`. | 0 |
+| `PENDING`   | Not in use yet. A lookup is answered in one call, so when the source does not show the transfer, or does not give a usable answer, the API answers with a 503 `UNAVAILABLE` error and does not look again. The value stays in the type, so existing code still compiles. `$check->retryAfter` is deprecated and is always `null`. | 0 |
 
 These are normal results, so the SDK returns them. Problems with the request itself, such as an unreadable QR code, come back as exceptions.
 
