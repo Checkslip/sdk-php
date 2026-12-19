@@ -1,6 +1,7 @@
 {
   "checkout_open": true,
   "prices_include_vat": true,
+  "recommended_code": "p100",
   "items": [
     {
       "code": "p100",
