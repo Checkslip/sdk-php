@@ -275,6 +275,7 @@ final class ContractTest extends TestCase
         self::assertNotNull($order->discount);
         self::assertSame(10, $order->discount->percent);
         self::assertSame(10000, $order->discount->amount->satang);
+        self::assertNull($order->discount->code, 'a campaign discount carries no code');
         // The discount is already off `amount`. This assertion is here so that
         // nobody "fixes" the model by subtracting it again: 90000 is what the
         // order asks for, not 80000.
@@ -291,6 +292,39 @@ final class ContractTest extends TestCase
             'created_at' => '2026-11-01T00:00:00Z',
         ]);
         self::assertNull($noDiscount->discount);
+    }
+
+    /**
+     * contracts/billing 0.82.0, live on the customer API at 2026-12-19
+     * 11:36:31Z: an order bought with a discount code that takes a fixed
+     * amount off carries no `percent` at all. `Arr::int` threw on that absence,
+     * so reading such an order failed outright; `percent` is nullable now.
+     */
+    public function testAFixedAmountDiscountCodeHasNoPercent(): void
+    {
+        $order = Order::fromArray([
+            'id' => '0192d4e0-7c1a-7b3e-9f00-1a2b3c4d5e6f',
+            'code' => 'ORD-7K3M9-QX2HW',
+            'status' => 'PAID',
+            'package_code' => 'P1000',
+            'package_name_th' => 'แพ็กเกจ 1000',
+            'credits' => 1000,
+            'amount' => ['satang' => 80000, 'currency' => 'THB'],
+            'discount' => [
+                'id' => '0192d4e0-7c1a-7b3e-9f00-1a2b3c4d5e70',
+                'code' => 'EXAMPLE200',
+                'amount' => ['satang' => 20000, 'currency' => 'THB'],
+            ],
+            'created_at' => '2026-11-01T00:00:00Z',
+        ]);
+
+        self::assertNotNull($order->discount);
+        // The point of the change: absent must read as null, and must not throw.
+        self::assertNull($order->discount->percent, 'a fixed-amount code sends no percent');
+        self::assertSame('EXAMPLE200', $order->discount->code);
+        self::assertSame(20000, $order->discount->amount->satang);
+        // Still already off `amount`: 80000 is what the order asks for.
+        self::assertSame(80000, $order->amount->satang);
     }
 
     public function testABalanceWithNoEntriesYetHasNoLastEntryId(): void

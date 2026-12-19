@@ -7,22 +7,33 @@ namespace Checkslip\Model;
 use Checkslip\Internal\Arr;
 
 /**
- * A campaign discount taken off an order.
+ * A campaign discount or discount code taken off an order.
  *
  * The discount is fixed when the order is made, so a later change to the
- * campaign does not move it.
+ * campaign or the code does not move it.
  *
  * Do not take it off $amount again: $amount is what the order asks for.
  */
 final class Discount
 {
     public function __construct(
-        /** The discount's id, as the API sends it. */
+        /**
+         * The id of the campaign discount or discount code this order used.
+         * Orders that used the same discount carry the same id.
+         */
         public readonly string $id,
-        /** What share of the price on sale at that time the discount took off. */
-        public readonly int $percent,
+        /**
+         * The percent taken off the price on sale when the order was made. It
+         * is null when the discount is a code of a fixed amount.
+         */
+        public readonly ?int $percent,
         /** How much less than the price on sale at that time the order asks for. */
         public readonly Money $amount,
+        /**
+         * The discount code this order used, in upper case. It is null when the
+         * discount is a campaign discount.
+         */
+        public readonly ?string $code = null,
     ) {}
 
     /**
@@ -32,8 +43,9 @@ final class Discount
     {
         return new self(
             Arr::str($d, 'id'),
-            Arr::int($d, 'percent'),
+            Arr::intOrNull($d, 'percent'),
             Money::fromArray(Arr::obj($d, 'amount')),
+            Arr::strOrNull($d, 'code'),
         );
     }
 
