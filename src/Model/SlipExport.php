@@ -31,6 +31,13 @@ final class SlipExport
         public readonly ?string $continueCursor,
         public readonly ?\DateTimeImmutable $expiresAt,
         public readonly array $parts,
+        /**
+         * The last row written to the files (rows go newest first), so
+         * everything older than this row is not in them yet. Show on screen
+         * where this export stops, so whoever uses it knows there is more to
+         * come. It is set whenever truncated is true.
+         */
+        public readonly ?SlipExportLastRow $truncatedAfter = null,
     ) {}
 
     /**
@@ -49,6 +56,7 @@ final class SlipExport
             Arr::strOrNull($d, 'continue_cursor'),
             Arr::dateOrNull($d, 'expires_at'),
             array_map(SlipExportPart::fromArray(...), Arr::objects($d, 'parts')),
+            SlipExportLastRow::fromNullable(Arr::objOrNull($d, 'truncated_after')),
         );
     }
 
