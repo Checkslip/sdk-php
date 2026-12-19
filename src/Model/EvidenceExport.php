@@ -44,32 +44,39 @@ final class EvidenceExport
         public readonly array $streams,
         /** When the file was requested. */
         public readonly \DateTimeImmutable $createdAt,
-        /** When the file was finished. null until it is READY. */
+        /**
+         * When the file was finished. null until it is READY, and stays null
+         * for a FAILED file.
+         */
         public readonly ?\DateTimeImmutable $readyAt,
         /**
          * The file is deleted after this time, while the manifest stays;
-         * download it before then. null until it is READY.
+         * download it before then. null until it is READY, and stays null for
+         * a FAILED file.
          */
         public readonly ?\DateTimeImmutable $expiresAt,
         /**
          * The SHA-256 of every file byte before the manifest line, to check
          * that a download is whole and unchanged. The same value comes in the
-         * Repr-Digest header of the download. null until it is READY.
+         * Repr-Digest header of the download. null until it is READY, and
+         * stays null for a FAILED file.
          */
         public readonly ?string $sha256,
         /**
          * The size in bytes of the file before the manifest line (the same
-         * bytes the sha256 covers). null until it is READY.
+         * bytes the sha256 covers). null until it is READY, and stays null
+         * for a FAILED file.
          */
         public readonly ?int $sizeBytes,
         /**
          * The number of records in the file: the lines before the manifest
-         * line. null until it is READY.
+         * line. null until it is READY, and stays null for a FAILED file.
          */
         public readonly ?int $recordCount,
         /**
          * The version of the file layout. A new value means the lines of the
-         * file changed shape. null until it is READY.
+         * file changed shape. null until it is READY, and stays null for a
+         * FAILED file.
          */
         public readonly ?string $format,
         /** Who asked for the export. */
