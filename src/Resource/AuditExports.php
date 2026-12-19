@@ -34,12 +34,16 @@ final class AuditExports extends AbstractResource
     }
 
     /**
-     * Requests an evidence file for closed UTC days (not today; yesterday from
-     * 00:10 UTC), at most 31 days. Comes back QUEUED; poll {@see get()}.
+     * Requests an evidence file. Comes back QUEUED; poll {@see get()}.
      * The same Idempotency-Key returns the same file instead of building another.
      *
-     * @param list<Stream|string>|null $streams AUDIT_EVENTS, which is the only stream exports carry. All of them when null.
-     * @param string|null $stepUpProof Proof that you confirmed your password. Asking for an export through the Checkslip assistant means confirming your password first; asking with an API key or the web app sign-in does not need this.
+     * Only closed days can be exported: not today, and yesterday only from 10
+     * minutes after midnight UTC, so schedule a nightly job after 00:10 UTC.
+     *
+     * @param \DateTimeInterface|string $fromDay The first UTC day of the range, included. It must be a closed day.
+     * @param \DateTimeInterface|string $toDay The last UTC day of the range, included. It must be a closed day and not before $fromDay. A range is at most 31 days, counting both $fromDay and $toDay; for a longer period, request several files.
+     * @param list<Stream|string>|null $streams What the file holds. Today the only choice is the account activity (AUDIT_EVENTS); you may leave it out.
+     * @param string|null $stepUpProof Send it only when the request comes through the Checkslip assistant: the proof you get after confirming your password (action AUDIT_EXPORT). Other requests do not need it, and it is ignored there. A proof works once and only for AUDIT_EXPORT: sending the same proof again, or a proof made for another action, answers 403 STEP_UP_REQUIRED, and you confirm your password again.
      */
     public function create(
         \DateTimeInterface|string $fromDay,
