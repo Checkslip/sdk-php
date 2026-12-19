@@ -23,6 +23,14 @@ final class PackageList
          */
         public readonly int $vatRateBp,
         public readonly array $items,
+        /**
+         * The `code` of the package the shop marks as recommended, for an account
+         * that has no use yet; an account that has use is recommended the package
+         * fitting its own year instead. null means none is set, or the code set is
+         * not on sale, so that no label is shown on a package nobody can buy.
+         * Always present in the response.
+         */
+        public readonly ?string $recommendedCode,
     ) {}
 
     /**
@@ -35,6 +43,7 @@ final class PackageList
             Arr::bool($d, 'prices_include_vat'),
             Arr::int($d, 'vat_rate_bp'),
             array_map(Package::fromArray(...), Arr::objects($d, 'items')),
+            Arr::strOrNull($d, 'recommended_code'),
         );
     }
 }
