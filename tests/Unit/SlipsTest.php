@@ -283,6 +283,30 @@ final class SlipsTest extends TestCase
         self::assertSame('Bearer csk_test_key', $this->lastRequest()->getHeaderLine('Authorization'));
     }
 
+    public function testTruncatedExportSaysWhereItStopped(): void
+    {
+        $cut = self::fixture('slip-export');
+        $cut['truncated'] = true;
+        $cut['continue_cursor'] = 'cur_2';
+        $cut['truncated_after'] = [
+            'checked_at' => '2026-11-07T09:15:00+07:00',
+            'request_id' => '0192d4e0-0000-7000-8000-0000000000a2',
+        ];
+        $this->http->addResponse(self::json(200, $cut));
+        $this->http->addResponse(self::json(200, self::fixture('slip-export')));
+        $client = $this->client();
+
+        $export = $client->slips->exports->create(columns: [ExportColumn::RequestId]);
+        self::assertTrue($export->truncated);
+        self::assertNotNull($export->truncatedAfter);
+        self::assertSame('0192d4e0-0000-7000-8000-0000000000a2', $export->truncatedAfter->requestId);
+        self::assertSame('2026-11-07T09:15:00+07:00', $export->truncatedAfter->checkedAt->format('Y-m-d\TH:i:sP'));
+
+        $whole = $client->slips->exports->create(columns: [ExportColumn::RequestId]);
+        self::assertFalse($whole->truncated);
+        self::assertNull($whole->truncatedAfter);
+    }
+
     public function testDownloadRefusesAnotherHost(): void
     {
         $this->expectException(\InvalidArgumentException::class);
