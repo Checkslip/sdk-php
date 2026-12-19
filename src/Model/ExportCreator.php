@@ -16,7 +16,11 @@ final class ExportCreator
     public function __construct(
         /** What kind of actor asked for it. */
         public readonly ActorType|string $type,
-        /** The actor's id, or null when there is none to name. */
+        /**
+         * Who asked, as an opaque string: compare it as text, never parse it.
+         * USER = the user id. API_KEY = the API key id as the web app shows
+         * it. Other types: null or an opaque id.
+         */
         public readonly ?string $id = null,
     ) {}
 
