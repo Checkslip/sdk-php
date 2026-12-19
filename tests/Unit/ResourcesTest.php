@@ -347,6 +347,28 @@ final class ResourcesTest extends TestCase
         self::assertSame('/api/audit/exports/0192d4e0-0000-7000-8000-0000000000e1/file', $this->lastRequest()->getUri()->getPath());
     }
 
+    /**
+     * The Checkslip assistant confirms a password before it asks for an
+     * export and sends the proof with the request, so the field has to reach
+     * the body when it is given and stay out of it when it is not: a key
+     * present and empty would look like a failed confirmation.
+     */
+    public function testEvidenceExportSendsTheStepUpProof(): void
+    {
+        $this->http->addResponse(self::json(202, self::fixture('evidence-export')));
+        $this->http->addResponse(self::json(202, self::fixture('evidence-export')));
+        $client = $this->client();
+
+        $client->audit->exports->create('2026-11-01', '2026-11-02', stepUpProof: 'proof-token');
+        self::assertSame(
+            ['from_day' => '2026-11-01', 'to_day' => '2026-11-02', 'step_up_proof' => 'proof-token'],
+            self::body($this->lastRequest()),
+        );
+
+        $client->audit->exports->create('2026-11-01', '2026-11-02');
+        self::assertArrayNotHasKey('step_up_proof', self::body($this->lastRequest()));
+    }
+
     public function testUnknownEnumValuesComeBackAsStrings(): void
     {
         $order = self::fixture('order');
