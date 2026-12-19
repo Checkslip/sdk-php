@@ -22,7 +22,7 @@ use Checkslip\Internal\Enums;
  * FOUND, because a test written against NOT_FOUND lets a new value count as a
  * payment.
  *
- *     if ($check->outcome === Outcome::FOUND) {
+ *     if ($check->outcome === Outcome::Found) {
  *         // the source showed the transfer
  *     }
  */
