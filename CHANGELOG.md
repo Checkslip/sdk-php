@@ -4,6 +4,23 @@ All notable changes to this package are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses
 [semantic versioning](https://semver.org).
 
+## [0.15.0](https://github.com/Checkslip/sdk-php/compare/v0.14.1...v0.15.0) (2026-12-19)
+
+
+### ⚠ BREAKING CHANGES
+
+* **billing:** Order.discount->percent is now ?int, not int. Code that reads it must handle null, which is what a fixed-amount discount code sends.
+
+### Bug Fixes
+
+* **billing:** a fixed-amount discount code sends no percent ([a009791](https://github.com/Checkslip/sdk-php/commit/a009791c89899fb441d1efc69cd1298b62454ad9))
+
+
+### Miscellaneous Chores
+
+* open the Thai README with SDK rather than library ([3dcf8de](https://github.com/Checkslip/sdk-php/commit/3dcf8de8d403db3758d696eef54809984731eb01))
+* say SDK where the Thai README names the delivered package ([01ba26a](https://github.com/Checkslip/sdk-php/commit/01ba26a76aeefcdbd0cf05be3c20fb07addfb944))
+
 ## [0.14.1](https://github.com/Checkslip/sdk-php/compare/v0.14.0...v0.14.1) (2026-12-19)
 
 
