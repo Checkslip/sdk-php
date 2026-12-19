@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Checkslip\Enum;
 
 /**
- * State of a slip export or an evidence file.
+ * State of a lookup history export or an evidence file.
  */
 enum ExportState: string
 {
