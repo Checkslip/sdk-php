@@ -4,6 +4,14 @@ All notable changes to this package are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses
 [semantic versioning](https://semver.org).
 
+## [0.16.1](https://github.com/Checkslip/sdk-php/compare/v0.16.0...v0.16.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **audit:** give the export states one wording in each language ([435c42f](https://github.com/Checkslip/sdk-php/commit/435c42f1e251e2a78f63349c647e68b24de78ca7))
+* **audit:** the document's words for every evidence export field ([d171dc3](https://github.com/Checkslip/sdk-php/commit/d171dc3098154de6598e2056c291e76551da0c81))
+
 ## [0.16.0](https://github.com/Checkslip/sdk-php/compare/v0.15.0...v0.16.0) (2026-12-19)
 
 
