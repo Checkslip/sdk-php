@@ -4,6 +4,27 @@ All notable changes to this package are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses
 [semantic versioning](https://semver.org).
 
+## [0.16.0](https://github.com/Checkslip/sdk-php/compare/v0.15.0...v0.16.0) (2026-12-19)
+
+
+### Features
+
+* **audit:** send the step-up proof with an evidence export ([b8e1a09](https://github.com/Checkslip/sdk-php/commit/b8e1a097fbf6578ad7c007f60780e95afbfe0826))
+* **slips:** say where a truncated export stops ([ce1c7c0](https://github.com/Checkslip/sdk-php/commit/ce1c7c035969b137c139ad5a34b2d544f0753e75))
+
+
+### Bug Fixes
+
+* **audit:** say which thing gets confirmed ([03f5a6e](https://github.com/Checkslip/sdk-php/commit/03f5a6ecf5452c5e169e2ee7b1eb6b5ae5e4a63b))
+* **audit:** the export range is 31 days counting both ends ([bd069fc](https://github.com/Checkslip/sdk-php/commit/bd069fc83a48e6a934e5bbd8942b947bbf0f9fa9))
+
+
+### Miscellaneous Chores
+
+* **ci:** compare the models the document writes in place ([455c41b](https://github.com/Checkslip/sdk-php/commit/455c41b695d5f8771088ebbfa42883184b1f9819))
+* **ci:** read the JSON keys go writes by hand ([5dba622](https://github.com/Checkslip/sdk-php/commit/5dba622db6ed3450c05d784fb98e53744e7bf59d))
+* **ci:** take the field waiver from the document ([0dfd67e](https://github.com/Checkslip/sdk-php/commit/0dfd67e91b7e92a10fd6abbeee2764475b4b3363))
+
 ## [0.15.0](https://github.com/Checkslip/sdk-php/compare/v0.14.1...v0.15.0) (2026-12-19)
 
 
