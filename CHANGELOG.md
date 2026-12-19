@@ -4,6 +4,18 @@ All notable changes to this package are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses
 [semantic versioning](https://semver.org).
 
+## [0.14.0](https://github.com/Checkslip/sdk-php/compare/v0.13.0...v0.14.0) (2026-12-19)
+
+
+### Features
+
+* read recommended_code on the package list ([d783400](https://github.com/Checkslip/sdk-php/commit/d7834005c3fc517b128b49a806a7e424f7baf2ff))
+
+
+### Bug Fixes
+
+* name the enum case Outcome::Found in the SlipCheck example ([95077b3](https://github.com/Checkslip/sdk-php/commit/95077b3be0d9e193e895f232dbc9a3a9d6e58be6))
+
 ## [0.13.0](https://github.com/Checkslip/sdk-php/compare/v0.12.0...v0.13.0) (2026-12-03)
 
 
