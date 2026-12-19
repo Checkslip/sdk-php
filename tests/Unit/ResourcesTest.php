@@ -138,6 +138,10 @@ final class ResourcesTest extends TestCase
         self::assertSame(700, $packages->vatRateBp);
         self::assertSame('212.93', $packages->items[0]->priceTotal->toBaht());
         self::assertSame('1.990', $packages->items[0]->pricePerCreditBaht);
+        // The recommended code names one of the packages in the same response,
+        // so a caller can match it without a second request.
+        self::assertSame('p100', $packages->recommendedCode);
+        self::assertSame('p100', $packages->items[0]->code);
         // An offer running now: the regular price stays, and the amount to pay
         // comes from $priceTotal, never from multiplying the per-credit price.
         $offer = $packages->items[0]->offer;
@@ -168,6 +172,19 @@ final class ResourcesTest extends TestCase
         self::assertSame('ORD-7K2M9-4PQR8', $receipt->orderCode);
         self::assertSame('บริษัท โฮโลแกรม จำกัด', $receipt->seller['name']);
         self::assertSame(BuyerType::Company, $receipt->buyer->buyerType);
+    }
+
+    public function testRecommendedCodeIsNullWhenNoPackageIsMarked(): void
+    {
+        // null has two causes the document treats the same: no code is set, or
+        // the code set is not on sale. Either way no package is labelled.
+        $body = self::fixture('packages');
+        $body['recommended_code'] = null;
+        $this->http->addResponse(self::json(200, $body));
+
+        $packages = $this->client()->billing->packages->list();
+        self::assertNull($packages->recommendedCode);
+        self::assertNotSame([], $packages->items);
     }
 
     public function testLedgerJoinsReasons(): void
