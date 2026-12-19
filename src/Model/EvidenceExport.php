@@ -24,13 +24,13 @@ final class EvidenceExport
         /**
          * How far the file has got.
          *
-         * - QUEUED = waiting its turn
-         * - RUNNING = being built
-         * - READY = ready to download
+         * - QUEUED = waiting its turn.
+         * - RUNNING = being built.
+         * - READY = ready to download.
          * - FAILED = could not be built; request a new file with a new
-         *   Idempotency-Key
+         *   Idempotency-Key.
          * - EXPIRED = the file was deleted after $expiresAt; the manifest
-         *   still shows, the file can no longer be downloaded
+         *   still shows, the file can no longer be downloaded.
          */
         public readonly ExportState|string $status,
         /** The first UTC day of the requested range, included. */
