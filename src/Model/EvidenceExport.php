@@ -11,7 +11,8 @@ use Checkslip\Internal\Enums;
 
 /**
  * An evidence file of the audit log for a range of closed UTC days.
- * Poll it until READY or FAILED; the file is deleted after $expiresAt.
+ * Poll it until READY or FAILED. The file is deleted after $expiresAt, while
+ * the manifest stays.
  */
 final class EvidenceExport
 {
@@ -20,19 +21,56 @@ final class EvidenceExport
      */
     public function __construct(
         public readonly string $exportId,
+        /**
+         * How far the file has got.
+         *
+         * - QUEUED = waiting its turn
+         * - RUNNING = being built
+         * - READY = ready to download
+         * - FAILED = could not be built; request a new file with a new
+         *   Idempotency-Key
+         * - EXPIRED = the file was deleted after $expiresAt; the manifest
+         *   still shows, the file can no longer be downloaded
+         */
         public readonly ExportState|string $status,
+        /** The first UTC day of the requested range, included. */
         public readonly \DateTimeImmutable $fromDay,
+        /** The last UTC day of the requested range, included. */
         public readonly \DateTimeImmutable $toDay,
+        /**
+         * What the file holds. Today the only choice is the account activity
+         * (AUDIT_EVENTS).
+         */
         public readonly array $streams,
+        /** When the file was requested. */
         public readonly \DateTimeImmutable $createdAt,
+        /** When the file was finished. null until it is READY. */
         public readonly ?\DateTimeImmutable $readyAt,
+        /**
+         * The file is deleted after this time, while the manifest stays;
+         * download it before then. null until it is READY.
+         */
         public readonly ?\DateTimeImmutable $expiresAt,
-        /** SHA-256 of the file, hex. Set once the file is READY. */
+        /**
+         * The SHA-256 of every file byte before the manifest line, to check
+         * that a download is whole and unchanged. The same value comes in the
+         * Repr-Digest header of the download. null until it is READY.
+         */
         public readonly ?string $sha256,
+        /**
+         * The size in bytes of the file before the manifest line (the same
+         * bytes the sha256 covers). null until it is READY.
+         */
         public readonly ?int $sizeBytes,
-        /** How many records the file holds. Set once it is READY. */
+        /**
+         * The number of records in the file: the lines before the manifest
+         * line. null until it is READY.
+         */
         public readonly ?int $recordCount,
-        /** File format, "checkslip-audit-export/3". */
+        /**
+         * The version of the file layout. A new value means the lines of the
+         * file changed shape. null until it is READY.
+         */
         public readonly ?string $format,
         /** Who asked for the export. */
         public readonly ?ExportCreator $createdBy = null,
