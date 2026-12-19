@@ -42,8 +42,10 @@ final class Slips extends AbstractResource
      *
      * Every lookup carries an Idempotency-Key. Pass your own (for example your
      * order id plus the slip's QR) so a retry after a crash or a timeout returns
-     * the first answer and never uses a second credit. Without one, the SDK
-     * makes a random key and reuses it for its own retries of this call.
+     * the first answer and never uses a second credit. A credit refusal (402)
+     * is not kept, so once the account has credit again, retry with the same
+     * key. Without one, the SDK makes a random key and reuses it for its own
+     * retries of this call.
      *
      * A failed lookup (INVALID_QR, QR_TAMPERED, TOO_OLD, ...) throws
      * {@see \Checkslip\Exception\UnprocessableEntityException} and uses no credit.

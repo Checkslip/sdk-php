@@ -166,9 +166,9 @@ Turn it off with `new Client(apiKey: $key, maxRetries: 0)`.
 
 ## Idempotency
 
-`slips->lookup()` always sends an `Idempotency-Key`. A repeat with the same key returns the first result and never uses a second credit. If you do not pass one, the SDK generates a key and reuses it for that call's retries only.
+`slips->lookup()` always sends an `Idempotency-Key`. A repeat with the same key returns the first result and never uses a second credit. A credit refusal (402) is not kept, so once the account has credit again, retry with the same key. If you do not pass one, the SDK generates a key and reuses it for that call's retries only.
 
-If your process can crash and run the same job again, pass a key built from your own data so the second run gets the first result:
+If your process can crash and run the same job again, pass a key built from your own data so the second run is not charged for the lookup again:
 
 ```php
 $checkslip->slips->lookup(slip: $qr, idempotencyKey: "order-{$order->id}-slip-1");
