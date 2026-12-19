@@ -39,16 +39,21 @@ final class AuditExports extends AbstractResource
      * The same Idempotency-Key returns the same file instead of building another.
      *
      * @param list<Stream|string>|null $streams AUDIT_EVENTS, which is the only stream exports carry. All of them when null.
+     * @param string|null $stepUpProof Proof that you confirmed your password. Asking for an export through the Checkslip assistant means confirming it first; an export asked for with an API key or the web app sign-in does not need this.
      */
     public function create(
         \DateTimeInterface|string $fromDay,
         \DateTimeInterface|string $toDay,
         ?array $streams = null,
         ?string $idempotencyKey = null,
+        ?string $stepUpProof = null,
     ): EvidenceExport {
         $body = ['from_day' => Query::date($fromDay), 'to_day' => Query::date($toDay)];
         if ($streams !== null) {
             $body['streams'] = Query::list($streams) ?? [];
+        }
+        if ($stepUpProof !== null) {
+            $body['step_up_proof'] = $stepUpProof;
         }
 
         return EvidenceExport::fromArray($this->transport->json('POST', '/api/audit/exports', [], $body, self::idempotency($idempotencyKey))[0]);
