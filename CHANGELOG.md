@@ -4,6 +4,13 @@ All notable changes to this package are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses
 [semantic versioning](https://semver.org).
 
+## [0.14.1](https://github.com/Checkslip/sdk-php/compare/v0.14.0...v0.14.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* say that a credit refusal is not kept for the idempotency key ([2157798](https://github.com/Checkslip/sdk-php/commit/215779825ac33f3cc29ae2b32c35ba5f3184d3b0))
+
 ## [0.14.0](https://github.com/Checkslip/sdk-php/compare/v0.13.0...v0.14.0) (2026-12-19)
 
 
