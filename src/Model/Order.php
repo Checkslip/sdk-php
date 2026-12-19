@@ -42,8 +42,10 @@ final class Order
          */
         public readonly string $code = '',
         /**
-         * The campaign discount already taken off this order's $amount, fixed
-         * when the order was made. It is null when the order has no discount.
+         * The campaign discount or discount code already taken off this order's
+         * $amount, fixed when the order was made. A code that takes a fixed
+         * amount off has no $percent. It is null when the order has no
+         * discount.
          */
         public readonly ?Discount $discount = null,
     ) {}
