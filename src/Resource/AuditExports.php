@@ -38,7 +38,7 @@ final class AuditExports extends AbstractResource
      * 00:10 UTC), at most 31 days. Comes back QUEUED; poll {@see get()}.
      * The same Idempotency-Key returns the same file instead of building another.
      *
-     * @param list<Stream|string>|null $streams AUDIT_EVENTS, which is the only stream exports carry. All of them when null.
+     * @param list<Stream|string>|null $streams What the file holds. Today the only choice is the account activity (AUDIT_EVENTS); you may leave it out.
      * @param string|null $stepUpProof Proof that you confirmed your password. Asking for an export through the Checkslip assistant means confirming your password first; asking with an API key or the web app sign-in does not need this.
      */
     public function create(
