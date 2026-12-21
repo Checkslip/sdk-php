@@ -2,6 +2,8 @@
 
 [ภาษาไทย](./README.th.md)
 
+SDK ภาษา PHP สำหรับ[เช็คสลิปโอนเงินผ่าน API](https://checkslip.com) ของ Checkslip ส่งข้อความ QR หรือรูปสลิปไปถามธนาคารหรือวอลเล็ทต้นทาง แล้วได้ผลว่าพบรายการโอนนั้นไหม ณ เวลาที่ถาม
+
 The official PHP client for Checkslip's [slip lookup API](https://checkslip.com).
 
 Checkslip looks up Thai transfer slips. You send the text of the QR code on a slip, or a photo of the slip, and Checkslip returns what the source holds for that transfer: amount, time, sender and receiver, as far as it shows them. Whether to accept the payment is your decision, made against your own order.
