@@ -63,6 +63,33 @@ has to be right before it ships.
 `feat:` gives a minor bump, `fix:` a patch, and a `!` or a `BREAKING CHANGE:`
 footer a major one. Before 1.0.0 a breaking change bumps the minor.
 
+## `publish.yml` cannot stop a Packagist release, so CI has to be green first
+
+Step 3 happens before step 4. Packagist's GitHub App reads the tag on its own,
+so a version is public the moment release-please tags it, and the checks in
+`publish.yml` run too late to prevent anything. Measured on 22 Dec 2026:
+`v0.16.3` was serving from Packagist at 08:21:48Z and the publish job failed at
+08:22:42Z. The tag stayed, the version stayed, and nothing could be taken back.
+
+So, before merging a release pull request for this repository:
+
+**Confirm CI is green on the release pull request's head after a fresh
+dependency resolve, immediately before merging — not hours earlier.**
+
+`composer.lock` is not committed, which is right for a library but means
+`ramsey/composer-install` resolves the dev tooling afresh on every run. A green
+run can therefore go red later with no change to the tree. That is what
+happened on 22 Dec 2026: PHPStan 2.4.1 was released on 21 Dec, first resolved
+into CI the next morning, and reported four
+`staticMethod.alreadyNarrowedType` findings on a tree that 2.4.0 passed. The
+findings were in `tests/`, which `export-ignore` keeps out of the published
+archive, so customers were unaffected — but the red landed after the release
+was already public.
+
+The static analysis tools are now pinned to exact versions for this reason.
+Raise them deliberately, in their own pull request, never as a side effect of a
+release.
+
 ## What a human has to do once
 
 - Submit `checkslip/sdk` to Packagist and install its GitHub App, so new tags
