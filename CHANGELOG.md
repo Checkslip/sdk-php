@@ -4,6 +4,13 @@ All notable changes to this package are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses
 [semantic versioning](https://semver.org).
 
+## [0.16.3](https://github.com/Checkslip/sdk-php/compare/v0.16.2...v0.16.3) (2026-12-21)
+
+
+### Miscellaneous Chores
+
+* release 0.16.3 to carry the Thai anchor line ([7d89ed2](https://github.com/Checkslip/sdk-php/commit/7d89ed2304c47f167989ae01275306ea836a8702))
+
 ## [0.16.2](https://github.com/Checkslip/sdk-php/compare/v0.16.1...v0.16.2) (2026-12-19)
 
 
