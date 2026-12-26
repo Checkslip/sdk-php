@@ -460,6 +460,10 @@ final class ContractTest extends TestCase
         self::assertSame(CreditReason::AccountRestored, $restored->reason);
         self::assertSame('ACCOUNT_RESTORED', CreditReason::AccountRestored->value);
 
+        $extended = CreditEntry::fromArray(['reason' => 'EXPIRY_EXTENDED', 'delta' => 0] + $base);
+        self::assertSame(CreditReason::ExpiryExtended, $extended->reason);
+        self::assertSame(0, $extended->delta);
+
         $later = CreditEntry::fromArray(['reason' => 'SOMETHING_ADDED_LATER'] + $base);
         self::assertSame('SOMETHING_ADDED_LATER', $later->reason);
     }
