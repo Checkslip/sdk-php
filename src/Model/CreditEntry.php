@@ -33,11 +33,12 @@ final class CreditEntry
         public readonly ?string $refId,
         public readonly \DateTimeImmutable $createdAt,
         /**
-         * The lot this entry added to or took from, the same as a
-         * CreditLot::$id in the balance's $lots. null on entries that did not
-         * change credits ($delta 0), on entries from before lots existed, and
-         * on entries that changed several lots at once (such as an account
-         * deletion or restore).
+         * The lot this entry added to, took from or extended, the same as a
+         * CreditLot::$id in the balance's $lots. The response may leave this
+         * field out. null on entries that changed no lot (such as a slip that
+         * used no credit), on entries from before lots existed, and on entries
+         * that changed several lots at once (such as an account deletion or
+         * restore).
          */
         public readonly ?string $lotId = null,
     ) {}

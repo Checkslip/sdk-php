@@ -464,6 +464,13 @@ final class ContractTest extends TestCase
         self::assertSame(CreditReason::ExpiryExtended, $extended->reason);
         self::assertSame(0, $extended->delta);
 
+        // The response may leave lot_id out, and an extension names its lot
+        // while delta is 0.
+        self::assertNull($extended->lotId);
+        $extension = ['reason' => 'EXPIRY_EXTENDED', 'delta' => 0] + $base;
+        self::assertNull(CreditEntry::fromArray(['lot_id' => null] + $extension)->lotId);
+        self::assertSame('lot-1', CreditEntry::fromArray(['lot_id' => 'lot-1'] + $extension)->lotId);
+
         $later = CreditEntry::fromArray(['reason' => 'SOMETHING_ADDED_LATER'] + $base);
         self::assertSame('SOMETHING_ADDED_LATER', $later->reason);
     }
