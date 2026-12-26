@@ -47,8 +47,10 @@ if ($check->isFound() && $check->slip instanceof Slip) {
     $sender = $check->slip->sender;
     $receiver = $check->slip->receiver;
     echo $check->slip->amount->toBaht(), " บาท\n";
-    echo 'จาก ', $sender->nameTh, "\n";
-    echo 'ถึง ', $receiver->nameTh, ' ', $receiver->account, "\n";
+    // ชื่อและเลขเป็น null ได้ เมื่อต้นทางไม่แสดง
+    echo 'จาก ', $sender->nameTh ?? '(ไม่มีชื่อ)', "\n";
+    echo 'ถึง ', $receiver->nameTh ?? '(ไม่มีชื่อ)', "\n";
+    echo 'เลข ', $receiver->accountMasked ?? '(ไม่แสดง)', "\n";
 }
 ```
 
