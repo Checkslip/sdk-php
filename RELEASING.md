@@ -202,11 +202,10 @@ when the release is read:
 
 - `feat:` `fix:` `perf:` reach the changelog and the release page. Write them
   for someone who uses the package and does not work on it.
-- `chore:` `ci:` `test:` `refactor:` do not, in js, go and rust. House work
-  belongs in these.
-- In **php** `chore:` is printed, under "Miscellaneous Chores", so house work
-  there goes in `ci:` or `test:` instead. The `commit-msg` hook knows this
-  difference and gates php's `chore:` subjects for that reason.
+- `chore:` `ci:` `test:` `refactor:` do not. House work belongs in these.
+- release-please prints `chore:` for a php package by default, and did here up
+  to 0.17.0. `changelog-sections` in `release-please-config.json` hides it, so
+  keep that list when you edit the file.
 
 A `BREAKING CHANGE:` footer reaches the page whatever the type is, so it is
 gated in every repository regardless.
