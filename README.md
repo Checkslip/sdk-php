@@ -50,9 +50,9 @@ if ($check->isFound() && $check->slip instanceof Slip) {
     $receiver = $check->slip->receiver;
     echo $check->slip->amount->toBaht(), " THB\n";
     // names and numbers can be null when the source does not show them
-    echo 'from ', $sender->nameEn ?? '(no name)', "\n";
-    echo 'to ', $receiver->nameEn ?? '(no name)', "\n";
-    echo 'number ', $receiver->accountMasked ?? '(not shown)', "\n";
+    echo 'from ', $sender->nameEn ?? '(no English name)', "\n";
+    echo 'to ', $receiver->nameEn ?? '(no English name)', "\n";
+    echo 'receiver number ', $receiver->accountMasked ?? '(not shown)', "\n";
 }
 ```
 
