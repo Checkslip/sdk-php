@@ -19,6 +19,7 @@ use Checkslip\Model\ApiRequestRecord;
 use Checkslip\Model\AuditEventRecord;
 use Checkslip\Model\BillingInfo;
 use Checkslip\Model\Order;
+use Checkslip\Model\PackageList;
 use Checkslip\Model\PackageOffer;
 use Checkslip\Model\ThEn;
 use Checkslip\Tests\TestCase;
@@ -121,6 +122,16 @@ final class ResourcesTest extends TestCase
         self::assertCount(2, $banks);
         self::assertSame('KBANK', $banks[0]->code);
         self::assertSame(60, $banks[1]->lookbackDays);
+    }
+
+    public function testBuyerAddressRequiredIsFalseWhenTheAnswerLeavesItOut(): void
+    {
+        $body = self::fixture('packages');
+        unset($body['buyer_address_required']);
+
+        self::assertFalse(PackageList::fromArray($body)->buyerAddressRequired);
+        self::assertFalse(PackageList::fromArray(['buyer_address_required' => false] + $body)->buyerAddressRequired);
+        self::assertTrue(PackageList::fromArray(['buyer_address_required' => true] + $body)->buyerAddressRequired);
     }
 
     public function testPackagesOrdersReceipts(): void
