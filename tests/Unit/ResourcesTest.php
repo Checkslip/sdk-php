@@ -136,6 +136,7 @@ final class ResourcesTest extends TestCase
         // The VAT numbers are read, never derived: a caller who multiplies or
         // adds instead of reading them is the mistake these fields prevent.
         self::assertSame(700, $packages->vatRateBp);
+        self::assertTrue($packages->buyerAddressRequired);
         self::assertSame('212.93', $packages->items[0]->priceTotal->toBaht());
         self::assertSame('1.990', $packages->items[0]->pricePerCreditBaht);
         // The recommended code names one of the packages in the same response,

@@ -31,6 +31,13 @@ final class PackageList
          * Always present in the response.
          */
         public readonly ?string $recommendedCode,
+        /**
+         * true: the receipt details must include the buyer's address before a
+         * purchase, for individuals and companies alike, because a tax invoice
+         * must show it. false: an individual does not need to give an address,
+         * but a company still does.
+         */
+        public readonly bool $buyerAddressRequired = false,
     ) {}
 
     /**
@@ -44,6 +51,7 @@ final class PackageList
             Arr::int($d, 'vat_rate_bp'),
             array_map(Package::fromArray(...), Arr::objects($d, 'items')),
             Arr::strOrNull($d, 'recommended_code'),
+            Arr::bool($d, 'buyer_address_required'),
         );
     }
 }
