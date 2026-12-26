@@ -19,6 +19,7 @@ use Checkslip\Model\ApiRequestRecord;
 use Checkslip\Model\AuditEventRecord;
 use Checkslip\Model\BillingInfo;
 use Checkslip\Model\Order;
+use Checkslip\Model\PackageList;
 use Checkslip\Model\PackageOffer;
 use Checkslip\Model\ThEn;
 use Checkslip\Tests\TestCase;
@@ -123,6 +124,16 @@ final class ResourcesTest extends TestCase
         self::assertSame(60, $banks[1]->lookbackDays);
     }
 
+    public function testBuyerAddressRequiredIsFalseWhenTheAnswerLeavesItOut(): void
+    {
+        $body = self::fixture('packages');
+        unset($body['buyer_address_required']);
+
+        self::assertFalse(PackageList::fromArray($body)->buyerAddressRequired);
+        self::assertFalse(PackageList::fromArray(['buyer_address_required' => false] + $body)->buyerAddressRequired);
+        self::assertTrue(PackageList::fromArray(['buyer_address_required' => true] + $body)->buyerAddressRequired);
+    }
+
     public function testPackagesOrdersReceipts(): void
     {
         $this->http->addResponse(self::json(200, self::fixture('packages')));
@@ -136,6 +147,7 @@ final class ResourcesTest extends TestCase
         // The VAT numbers are read, never derived: a caller who multiplies or
         // adds instead of reading them is the mistake these fields prevent.
         self::assertSame(700, $packages->vatRateBp);
+        self::assertTrue($packages->buyerAddressRequired);
         self::assertSame('212.93', $packages->items[0]->priceTotal->toBaht());
         self::assertSame('1.990', $packages->items[0]->pricePerCreditBaht);
         // The recommended code names one of the packages in the same response,

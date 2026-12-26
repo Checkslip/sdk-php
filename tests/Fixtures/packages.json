@@ -38,5 +38,6 @@
       }
     }
   ],
-  "vat_rate_bp": 700
+  "vat_rate_bp": 700,
+  "buyer_address_required": true
 }
