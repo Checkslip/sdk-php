@@ -21,4 +21,11 @@ enum CreditReason: string
     case CampaignGrant = 'CAMPAIGN_GRANT';
     case CampaignExpire = 'CAMPAIGN_EXPIRE';
     case CampaignReclaim = 'CAMPAIGN_RECLAIM';
+    /**
+     * Our team moved the expiry of credits that did not come from a campaign to
+     * a later date. The number of credits did not change: `delta` is 0.
+     * `expiresAtAfter` is the latest expiry among the account's remaining
+     * credits after the change.
+     */
+    case ExpiryExtended = 'EXPIRY_EXTENDED';
 }
