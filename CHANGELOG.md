@@ -4,6 +4,23 @@ All notable changes to this package are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses
 [semantic versioning](https://semver.org).
 
+## [0.17.0](https://github.com/Checkslip/sdk-php/compare/v0.16.3...v0.17.0) (2026-12-26)
+
+
+### Features
+
+* PackageList::$buyerAddressRequired says whether individuals, not only companies, must give an address in the receipt details before a purchase ([bb3753c](https://github.com/Checkslip/sdk-php/commit/bb3753c8f66e43c582917b42b7a5a1164950dc1f))
+
+
+### Bug Fixes
+
+* the quick start prints accountMasked and handles names and numbers that are null ([9800863](https://github.com/Checkslip/sdk-php/commit/9800863652ada177dc407e04d3ecb16c37293326))
+
+
+### Miscellaneous Chores
+
+* remove a wording job that checked nothing ([b894814](https://github.com/Checkslip/sdk-php/commit/b894814e6d40955a3e74907f72e3f46c6799e78a))
+
 ## [0.16.3](https://github.com/Checkslip/sdk-php/compare/v0.16.2...v0.16.3) (2026-12-21)
 
 

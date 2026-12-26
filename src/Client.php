@@ -28,7 +28,7 @@ use Psr\Http\Message\StreamFactoryInterface;
  */
 final class Client
 {
-    public const VERSION = '0.16.3'; // x-release-please-version
+    public const VERSION = '0.17.0'; // x-release-please-version
 
     public const DEFAULT_BASE_URL = 'https://api.checkslip.com';
 
