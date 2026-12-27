@@ -4,6 +4,13 @@ All notable changes to this package are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses
 [semantic versioning](https://semver.org).
 
+## [0.18.0](https://github.com/Checkslip/sdk-php/compare/v0.17.0...v0.18.0) (2026-12-26)
+
+
+### Features
+
+* a credit entry's reason can say EXPIRY_EXTENDED, when our team moves the expiry of credits to a later date ([90ab272](https://github.com/Checkslip/sdk-php/commit/90ab2729bb90cd2b0ca46b5a6e89f1f85bc1f6bc))
+
 ## [0.17.0](https://github.com/Checkslip/sdk-php/compare/v0.16.3...v0.17.0) (2026-12-26)
 
 
